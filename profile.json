@@ -1,0 +1,183 @@
+{
+  "updated": "2026-12-09",
+  "name": "Faisal Alsrheed",
+  "name_ar": "فيصل سالم السرهيد",
+  "url": "https://faisal-alsrheed.github.io/",
+  "headline": "Director of Agentic AI & LLM at Tahakom",
+  "tagline": "Ex-Googler · PhD in AI (multi-agent systems) · Hands-on AI builder",
+  "location": "Riyadh, Saudi Arabia",
+  "home_town": "Hail, Saudi Arabia",
+  "summary": "Faisal Alsrheed is Director of Agentic AI & LLM at Tahakom in Riyadh, Saudi Arabia. He has 15 years of experience, from software engineer to AI leader, including a year at Google on the global Applied AI Engineering team (Blackbelt). He holds a PhD in Artificial Intelligence (multi-agent systems) from the United Kingdom, is a top-21 contributor to Keras 3, and ranks in the top 300 on Kaggle worldwide.",
+  "stats": [
+    {
+      "value": "15",
+      "label": "years in software & AI"
+    },
+    {
+      "value": "PhD",
+      "label": "in AI, multi-agent systems (UK)"
+    },
+    {
+      "value": "Top 21",
+      "label": "Keras 3 contributor"
+    },
+    {
+      "value": "Top 300",
+      "label": "Kaggle, worldwide"
+    }
+  ],
+  "experience": [
+    {
+      "title": "Director of Agentic AI & LLM",
+      "org": "Tahakom",
+      "dates": "Jun 2025 – present",
+      "start": "2025-06",
+      "points": [
+        "Leads moonshot AI initiatives on one of the world's most powerful GPU supercomputers (TOP500 #57, Nov 2026).",
+        "Training Mixture-of-Experts (MoE) agentic LLMs from scratch on Kubernetes.",
+        "Running one million experiments to discover novel LLM architectures with an evolutionary coding framework (OpenEvolve + NVIDIA Megatron-Core).",
+        "Fine-tuned a 2.8-trillion-parameter open-source vision-language model for domain-specific image understanding.",
+        "Generated 10M synthetic images from 600k curated image-text pairs with an automated pipeline.",
+        "Agentic CCTV camera: a vision-language model that learns what is normal and abnormal and works with other cameras as a multi-agent system.",
+        "Loop Engineering: AI coding agents from different leading models collaborate, debate, review code and build software through GitHub, like human engineers.",
+        "Agentic RAG: a retrieval system that reasons across 2M+ documents.",
+        "Trillions-token agentic synthetic data factory: a multi-agent, multi-model system combining Multi-Teacher On-Policy Distillation (MOPD) with closed-loop evaluation.",
+        "Modern LLM post-training methods."
+      ],
+      "about": "Tahakom: 11,000+ employees, using AI for public safety at scale since 2015 (20,000+ AI-embedded CCTVs, drones and satellites); fully owned by the Saudi Public Investment Fund (PIF).",
+      "org_url": "https://www.tahakom.com/"
+    },
+    {
+      "title": "Artificial Intelligence Specialist",
+      "org": "Google",
+      "dates": "Jul 2024 – Jun 2025",
+      "start": "2024-07",
+      "end": "2025-06",
+      "points": [
+        "Member of the global Applied AI Engineering team (Blackbelt), on strategic projects across Europe, the Middle East, Africa and Asia-Pacific.",
+        "Mainly AI infrastructure mega-projects; also a code contributor to a neural-network library with the DeepMind team.",
+        "Spoke twice on agentic AI at LEAP 2025 in Riyadh."
+      ]
+    },
+    {
+      "title": "Artificial Intelligence Advisor",
+      "org": "Ministry of Communications and Information Technology",
+      "dates": "Aug 2022 – Jul 2024",
+      "start": "2022-08",
+      "end": "2024-07",
+      "points": [
+        "Advisor for AI startups: strategy, technical guidance and scaling."
+      ]
+    },
+    {
+      "title": "Head of Artificial Intelligence",
+      "org": "Fathom.io",
+      "points": [
+        "Led a 20-member AI team in a 70-person startup backed by Aramco (Wa'ed Ventures)."
+      ]
+    },
+    {
+      "title": "Artificial Intelligence Advisor",
+      "org": "Council of Health Insurance",
+      "points": [
+        "Advisor to the Director of AI."
+      ]
+    },
+    {
+      "title": "Artificial Intelligence Advisor",
+      "org": "Saudi Data and AI Authority (SDAIA)",
+      "points": [
+        "Advisor to the General Manager of Studies."
+      ]
+    },
+    {
+      "title": "Deep Learning Engineer",
+      "org": "Elm Company",
+      "points": [
+        "Led a one-year project building a complex AI solution."
+      ]
+    },
+    {
+      "title": "Software Engineer",
+      "org": "Harf Information Technology",
+      "points": [
+        "Built and maintained software, remotely."
+      ]
+    }
+  ],
+  "open_source": [
+    {
+      "name": "Keras 3",
+      "url": "https://github.com/keras-team/keras",
+      "proof": "https://github.com/keras-team/keras/graphs/contributors",
+      "note": "top-21 contributor, 5,000+ lines of code (multi-framework: PyTorch, TensorFlow, JAX)"
+    },
+    {
+      "name": "Google Generative AI Python SDK",
+      "url": "https://github.com/google-gemini/generative-ai-python",
+      "proof": "https://github.com/google-gemini/generative-ai-python/graphs/contributors",
+      "note": "top-9 contributor"
+    }
+  ],
+  "kaggle": {
+    "profile": "https://www.kaggle.com/faisalalsrheed",
+    "competitions": "150+",
+    "rank": "top 300 worldwide",
+    "rank_url": "https://www.kaggle.com/rankings?group=competitions"
+  },
+  "talks": [
+    {
+      "name": "Agentic AI talks at LEAP 2025, Riyadh (Google Cloud)",
+      "url": "https://cloud.google.com/events/leap25"
+    },
+    {
+      "name": "Dubai Future Podcast",
+      "url": "https://www.youtube.com/watch?v=jlCdvLfD3Vg"
+    }
+  ],
+  "education": {
+    "note": "All higher education in the United Kingdom (10 years).",
+    "degrees": [
+      "PhD in Artificial Intelligence (multi-agent AI systems)",
+      "MSc in Advanced Computing and Management",
+      "BSc in Computer Systems Administration"
+    ],
+    "alumni": [
+      {
+        "name": "Liverpool John Moores University",
+        "sameAs": "https://en.wikipedia.org/wiki/Liverpool_John_Moores_University"
+      }
+    ],
+    "courses": "223 online courses completed (list on LinkedIn)"
+  },
+  "knows_about": [
+    "Agentic AI",
+    "Multi-agent systems",
+    "Large language models",
+    "Mixture-of-Experts",
+    "LLM pre-training and post-training",
+    "Synthetic data",
+    "Generative AI",
+    "Deep learning",
+    "Keras",
+    "HPC and Kubernetes for AI",
+    "AI strategy"
+  ],
+  "links": [
+    {
+      "name": "LinkedIn",
+      "url": "https://www.linkedin.com/in/faisalalsrheed"
+    },
+    {
+      "name": "GitHub",
+      "url": "https://github.com/Faisal-Alsrheed"
+    },
+    {
+      "name": "Kaggle",
+      "url": "https://www.kaggle.com/faisalalsrheed"
+    }
+  ],
+  "notes": [
+    "The X/Twitter account @FaisalAlsrheed was deactivated in August 2024."
+  ]
+}
