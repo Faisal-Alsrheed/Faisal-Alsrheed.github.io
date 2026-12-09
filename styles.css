@@ -174,3 +174,19 @@ h2 span { text-shadow: 0 0 12px rgba(167, 139, 250, 0.7); }
   .js section:not(.hero), .js .role { opacity: 1; transform: none; transition: none; }
 }
 @media print { #net, .bg { display: none; } }
+
+/* v2.1: stronger pointer effects */
+.orb {
+  position: fixed; left: 0; top: 0; width: 400px; height: 400px; z-index: -1; pointer-events: none;
+  border-radius: 50%; opacity: 0; transition: opacity 0.4s, transform 0.12s ease-out;
+  background: radial-gradient(circle, rgba(94, 231, 255, 0.18) 0%, rgba(167, 139, 250, 0.10) 35%, transparent 70%);
+  mix-blend-mode: screen;
+}
+.role:hover, .stats li:hover { box-shadow: 0 0 0 1px rgba(94, 231, 255, 0.35), 0 0 32px rgba(94, 231, 255, 0.18); }
+.role { background:
+  radial-gradient(320px circle at var(--mx) var(--my), rgba(94, 231, 255, 0.16), rgba(167, 139, 250, 0.06) 40%, transparent 65%), var(--panel); }
+.stats li::after { background:
+  radial-gradient(180px circle at var(--mx) var(--my), rgba(94, 231, 255, 0.18), transparent 70%), #0a0f1c; }
+.btn:hover { transform: translateY(-2px); }
+.btn { transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+@media (hover: none) { .orb { display: none; } }
