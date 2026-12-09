@@ -146,10 +146,12 @@ def render_html(p):
 </head>
 <body>
   <div class="bg" aria-hidden="true"></div>
+  <canvas id="net" aria-hidden="true"></canvas>
   <nav class="top" aria-label="Sections">{nav}</nav>
   <main>
     <section class="hero" id="about">
-      <p class="kicker">// agentic AI · LLMs · multi-agent systems</p>
+      <p class="status"><span class="dot"></span>online · {esc(p["location"])}</p>
+      <p class="kicker">// agentic AI · LLMs · multi-agent systems<span class="caret" aria-hidden="true"></span></p>
       <h1>{esc(p["name"])}</h1>
       <p class="ar" lang="ar" dir="rtl">{esc(p["name_ar"])}</p>
       <p class="headline">{esc(p["headline"])}</p>
@@ -207,6 +209,7 @@ def render_html(p):
     </section>
   </main>
   <footer><span>Last updated <time datetime="{p["updated"]}">{p["updated"]}</time></span> · <a href="llms.txt">llms.txt</a> · <a href="llms-full.txt">llms-full.txt</a></footer>
+  <script src="fx.js" defer></script>
 </body>
 </html>
 """
