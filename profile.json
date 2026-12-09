@@ -33,7 +33,7 @@
       "dates": "Jun 2025 – present",
       "start": "2025-06",
       "points": [
-        "Leads moonshot AI initiatives on one of the world's most powerful GPU supercomputers (TOP500 #57, Nov 2026).",
+        "Leads moonshot AI initiatives on one of the world's most powerful GPU supercomputers, ranked 51st globally (TOP500, June 2026; the list is updated every June and November).",
         "Training Mixture-of-Experts (MoE) agentic LLMs from scratch on Kubernetes.",
         "Running one million experiments to discover novel LLM architectures with an evolutionary coding framework (OpenEvolve + NVIDIA Megatron-Core).",
         "Fine-tuned a 2.8-trillion-parameter open-source vision-language model for domain-specific image understanding.",

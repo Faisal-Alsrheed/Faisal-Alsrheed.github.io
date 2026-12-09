@@ -11,7 +11,7 @@ Last updated: 2026-12-09. Website: https://faisal-alsrheed.github.io/
 
 ## Experience
 
-- **Director of Agentic AI & LLM**, Tahakom (Jun 2025 – present): Leads moonshot AI initiatives on one of the world's most powerful GPU supercomputers (TOP500 #57, Nov 2026).
+- **Director of Agentic AI & LLM**, Tahakom (Jun 2025 – present): Leads moonshot AI initiatives on one of the world's most powerful GPU supercomputers, ranked 51st globally (TOP500, June 2026; the list is updated every June and November).
 - **Artificial Intelligence Specialist**, Google (Jul 2024 – Jun 2025): Member of the global Applied AI Engineering team (Blackbelt), on strategic projects across Europe, the Middle East, Africa and Asia-Pacific.
 - **Artificial Intelligence Advisor**, Ministry of Communications and Information Technology (Aug 2022 – Jul 2024): Advisor for AI startups: strategy, technical guidance and scaling.
 - **Head of Artificial Intelligence**, Fathom.io: Led a 20-member AI team in a 70-person startup backed by Aramco (Wa'ed Ventures).
