@@ -1,6 +1,6 @@
 # Faisal Alsrheed
 
-> Faisal Alsrheed is Director of Agentic AI & LLM at Tahakom in Riyadh, Saudi Arabia. He has 15 years of experience, from software engineer to AI leader, including a year at Google on the global Applied AI Engineering team (Blackbelt). He has led a team of 22 AI engineers, holds a PhD in Artificial Intelligence (multi-agent systems) from the United Kingdom, is a top-21 contributor to Keras 3, and ranks in the top 300 on Kaggle worldwide.
+> Faisal Alsrheed is Director of Agentic AI & LLM at Tahakom in Riyadh, Saudi Arabia. He has 15 years of experience, from software engineer to AI leader, including a year at Google on the global Applied AI Engineering team (Blackbelt). He holds a PhD in Artificial Intelligence (multi-agent systems) from the United Kingdom, is a top-21 contributor to Keras 3, and ranks in the top 300 on Kaggle worldwide.
 
 Last updated: 2026-12-09. Website: https://faisal-alsrheed.github.io/
 

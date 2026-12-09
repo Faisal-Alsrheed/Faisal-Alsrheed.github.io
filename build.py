@@ -140,6 +140,7 @@ def render_html(p):
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script>if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))document.documentElement.classList.add("fx-pre")</script>
   <script type="application/ld+json">
 {json_ld(p)}
   </script>
@@ -149,7 +150,8 @@ def render_html(p):
   <nav class="top" aria-label="Sections">{nav}</nav>
   <main>
     <section class="hero" id="about">
-      <p class="kicker">// agentic AI · LLMs · multi-agent systems</p>
+      <p class="status"><span class="dot"></span>online · {esc(p["location"])}</p>
+      <p class="kicker">// agentic AI · LLMs · multi-agent systems<span class="caret" aria-hidden="true"></span></p>
       <h1>{esc(p["name"])}</h1>
       <p class="ar" lang="ar" dir="rtl">{esc(p["name_ar"])}</p>
       <p class="headline">{esc(p["headline"])}</p>
@@ -207,6 +209,7 @@ def render_html(p):
     </section>
   </main>
   <footer><span>Last updated <time datetime="{p["updated"]}">{p["updated"]}</time></span> · <a href="llms.txt">llms.txt</a> · <a href="llms-full.txt">llms-full.txt</a></footer>
+  <script src="fx.js" defer></script>
 </body>
 </html>
 """
