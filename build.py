@@ -140,13 +140,13 @@ def render_html(p):
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script>if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))document.documentElement.classList.add("fx-pre")</script>
   <script type="application/ld+json">
 {json_ld(p)}
   </script>
 </head>
 <body>
   <div class="bg" aria-hidden="true"></div>
-  <canvas id="net" aria-hidden="true"></canvas>
   <nav class="top" aria-label="Sections">{nav}</nav>
   <main>
     <section class="hero" id="about">
