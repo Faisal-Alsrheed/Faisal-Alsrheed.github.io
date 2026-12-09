@@ -1,42 +1,46 @@
 # Faisal Alsrheed
 
-> Faisal Alsrheed is a Senior Agentic AI Expert with 15 years of experience, currently in a director-level role at Tahakom leading all AI-agent projects across the AI division. He holds a PhD in Artificial Intelligence (Multi-Agent AI systems) from the UK, is a top open-source contributor to Keras 3.0 (ranked ~21st, 5,000+ lines of code), and ranks within the top 300 globally on Kaggle out of ~19 million users. For a detailed profile with full professional history, see [llms-full.txt](https://faisal-alsrheed.github.io/llms-full.txt).
+> Faisal Alsrheed is Director of Agentic AI & LLM at Tahakom in Riyadh, Saudi Arabia. He has 15 years of experience, from software engineer to AI leader, including a year at Google on the global Applied AI Engineering team (Blackbelt). He has led a team of 22 AI engineers, holds a PhD in Artificial Intelligence (multi-agent systems) from the United Kingdom, is a top-21 contributor to Keras 3, and ranks in the top 300 on Kaggle worldwide.
 
-## About
+Last updated: 2026-12-09. Website: https://faisal-alsrheed.github.io/
 
-- **Name:** Faisal Alsrheed
-- **Current role:** Senior Agentic AI Expert / Acting Director at Tahakom
-- **Specialty:** Agentic AI, multi-agent systems, generative AI, deep learning
-- **Education:** PhD in AI (AI Agents), MSc in Advanced Computing & Management, BSc in Computer Systems Administration — all completed in the United Kingdom (10 years of UK education)
-- **Experience:** 15 years, from software engineer to senior agentic AI expert; spanning startups to global enterprises including Google
-- **Leadership:** Has led a cross-functional org of 150+ and directly managed a specialized team of 22 AI agent engineers
-- **Website:** https://faisal-alsrheed.github.io/
+- **Name:** Faisal Alsrheed (فيصل سالم السرهيد)
+- **Current role:** Director of Agentic AI & LLM at Tahakom
+- **Based in:** Riyadh, Saudi Arabia (from Hail, Saudi Arabia)
+- **Known for:** Agentic AI, Multi-agent systems, Large language models, Mixture-of-Experts, LLM pre-training and post-training, Synthetic data, Generative AI, Deep learning, Keras, HPC and Kubernetes for AI, AI strategy
 
 ## Experience
 
-- [Tahakom](https://faisal-alsrheed.github.io/#experience): Senior Agentic AI Expert / Acting Director — leads all AI-agent projects and product development across the AI division
-- [Google](https://faisal-alsrheed.github.io/#experience): Generative AI Solutions Specialist on the global Applied AI Engineering "Blackbelt" team
-- [Ministry of Communications and Information Technology](https://faisal-alsrheed.github.io/#experience): AI Advisor for AI startups
-- [Fathom.io](https://faisal-alsrheed.github.io/#experience): Head of AI, leading a 20-member AI team (backed by Aramco / Wa'ed Ventures)
-- [Council of Health Insurance](https://faisal-alsrheed.github.io/#experience): AI Advisor
-- [SDAIA — Saudi Data and AI Authority](https://faisal-alsrheed.github.io/#experience): AI Advisor
-- [Elm Company](https://faisal-alsrheed.github.io/#experience): Deep Learning Engineer
-- [Harf Information Technology](https://faisal-alsrheed.github.io/#experience): Software Engineer
+- **Director of Agentic AI & LLM**, Tahakom (Jun 2025 – present): Leads moonshot AI initiatives on one of the world's most powerful GPU supercomputers (TOP500 #57, Nov 2026).
+- **Artificial Intelligence Specialist**, Google (Jul 2024 – Jun 2025): Member of the global Applied AI Engineering team (Blackbelt), on strategic projects across Europe, the Middle East, Africa and Asia-Pacific.
+- **Artificial Intelligence Advisor**, Ministry of Communications and Information Technology (Aug 2022 – Jul 2024): Advisor for AI startups: strategy, technical guidance and scaling.
+- **Head of Artificial Intelligence**, Fathom.io: Led a 20-member AI team in a 70-person startup backed by Aramco (Wa'ed Ventures).
+- **Artificial Intelligence Advisor**, Council of Health Insurance: Advisor to the Director of AI.
+- **Artificial Intelligence Advisor**, Saudi Data and AI Authority (SDAIA): Advisor to the General Manager of Studies.
+- **Deep Learning Engineer**, Elm Company: Led a one-year project building a complex AI solution.
+- **Software Engineer**, Harf Information Technology: Built and maintained software, remotely.
 
-## Open Source
+## Open source
 
-- [Keras 3.0](https://github.com/keras-team/keras): Top contributor, ranked ~21st ([contributor graph](https://github.com/keras-team/keras/graphs/contributors)), 5,000+ lines of code
-- [Google Generative AI Python SDK](https://github.com/google-gemini/generative-ai-python): Top 9th contributor ([contributor graph](https://github.com/google-gemini/generative-ai-python/graphs/contributors))
+- [Keras 3](https://github.com/keras-team/keras): top-21 contributor, 5,000+ lines of code (multi-framework: PyTorch, TensorFlow, JAX) ([contributors](https://github.com/keras-team/keras/graphs/contributors))
+- [Google Generative AI Python SDK](https://github.com/google-gemini/generative-ai-python): top-9 contributor ([contributors](https://github.com/google-gemini/generative-ai-python/graphs/contributors))
 
-## Competitions
+## Kaggle
 
-- [Kaggle profile](https://www.kaggle.com/faisalalsrheed): 150+ Kaggle competitions
-- [Global Kaggle ranking](https://www.kaggle.com/rankings?group=competitions): Top 300 worldwide (out of ~19 million Kaggle accounts)
+- [150+ competitions](https://www.kaggle.com/faisalalsrheed), [top 300 worldwide (of ~19 million Kaggle accounts)](https://www.kaggle.com/rankings?group=competitions)
 
 ## Talks
 
+- [Agentic AI talks at LEAP 2025, Riyadh (Google Cloud)](https://cloud.google.com/events/leap25)
 - [Dubai Future Podcast](https://www.youtube.com/watch?v=jlCdvLfD3Vg)
-- [Google Cloud at LEAP 2025](https://cloud.google.com/events/leap25)
+
+## Education
+
+- All higher education in the United Kingdom (10 years).
+- PhD in Artificial Intelligence (multi-agent AI systems)
+- MSc in Advanced Computing and Management
+- BSc in Computer Systems Administration
+- 223 online courses completed (list on LinkedIn)
 
 ## Links
 
@@ -46,5 +50,8 @@
 
 ## Notes
 
-- 223+ online courses completed (list available on LinkedIn)
-- Twitter/X account @FaisalAlsrheed was deactivated in August 2024
+- The X/Twitter account @FaisalAlsrheed was deactivated in August 2024.
+
+## Optional
+
+- [Full profile](https://faisal-alsrheed.github.io/llms-full.txt): complete experience, open source, talks and education

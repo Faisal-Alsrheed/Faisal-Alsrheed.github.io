@@ -1,71 +1,92 @@
 # Faisal Alsrheed — Full Profile
 
-> Faisal Alsrheed is a Senior Agentic AI Expert with 15 years of experience, currently in a director-level role at Tahakom leading all AI-agent projects across the AI division. He holds a PhD in Artificial Intelligence (Multi-Agent AI systems) from the UK, is a top open-source contributor to Keras 3.0 (ranked ~21st, 5,000+ lines of code), and ranks within the top 300 globally on Kaggle out of ~19 million users. Website: https://faisal-alsrheed.github.io/
+> Faisal Alsrheed is Director of Agentic AI & LLM at Tahakom in Riyadh, Saudi Arabia. He has 15 years of experience, from software engineer to AI leader, including a year at Google on the global Applied AI Engineering team (Blackbelt). He has led a team of 22 AI engineers, holds a PhD in Artificial Intelligence (multi-agent systems) from the United Kingdom, is a top-21 contributor to Keras 3, and ranks in the top 300 on Kaggle worldwide.
 
-## Executive Summary
+Last updated: 2026-12-09. Website: https://faisal-alsrheed.github.io/
 
-15 years' experience, starting as a software engineer and progressing to senior agentic AI expert; diverse background spanning startups to global enterprises such as Google; 10 years of UK education; PhD in AI (Multi-Agent AI systems); Master's in Management & Computing; proven hands-on AI expertise; demonstrated technical leadership (team of 22); open-source contributor (Keras 3.0 top contributor, ~21st, 5,000+ lines of code); 150+ Kaggle competitions (top 300 globally); 223 online courses completed.
+## About
 
-## Experience (detailed)
+- **Name:** Faisal Alsrheed (فيصل سالم السرهيد)
+- **Current role:** Director of Agentic AI & LLM at Tahakom
+- **Based in:** Riyadh, Saudi Arabia (from Hail, Saudi Arabia)
+- **Known for:** Agentic AI, Multi-agent systems, Large language models, Mixture-of-Experts, LLM pre-training and post-training, Synthetic data, Generative AI, Deep learning, Keras, HPC and Kubernetes for AI, AI strategy
 
-### Senior Agentic AI Expert / Acting Director — Tahakom
-As a Senior AI Expert in a director-level role reporting to the General Manager of AI, Faisal is responsible for leading all AI-agent-related projects and product development across the entire AI division. He oversees a cross-functional team of 150+ professionals spanning product management, backend, frontend, and infrastructure, while directly managing a specialized team of 22 AI agent engineers structured by domain expertise to ensure deep specialization across the agentic technology stack.
+## Experience
 
-### Generative AI Solutions Specialist — Google
-As a member of the global Applied AI Engineering team known as Blackbelt, Faisal specializes in strategic projects across Europe, the Middle East, Africa, and Asia-Pacific, collaborating daily with colleagues and the Applied AI Engineering leadership team in the United States. He has collaborated with customers and local Google teams across Japan, France, Qatar, the United Arab Emirates, India, Germany, and China.
+### Director of Agentic AI & LLM — Tahakom (Jun 2025 – present)
 
-### Artificial Intelligence Advisor — Ministry of Communications and Information Technology
-Advisor for AI startups — providing strategic guidance, technical expertise in AI development and deployment, and supporting growth, innovation, and scalable solutions for early-stage ventures.
+- Leads moonshot AI initiatives on one of the world's most powerful GPU supercomputers (TOP500 #57, Nov 2026).
+- Training Mixture-of-Experts (MoE) agentic LLMs from scratch on Kubernetes.
+- Running one million experiments to discover novel LLM architectures with an evolutionary coding framework (OpenEvolve + NVIDIA Megatron-Core).
+- Fine-tuned a 2.8-trillion-parameter open-source vision-language model for domain-specific image understanding.
+- Leads AI agent projects across the AI division: oversaw a cross-functional team of 150+ and directly managed 22 AI agent engineers.
+- Generated 10M synthetic images from 600k curated image-text pairs with an automated pipeline.
+- Agentic CCTV camera: a vision-language model that learns what is normal and abnormal and works with other cameras as a multi-agent system.
+- Loop Engineering: AI coding agents from different leading models collaborate, debate, review code and build software through GitHub, like human engineers.
+- Agentic RAG: a retrieval system that reasons across 2M+ documents.
+- Trillions-token agentic synthetic data factory: a multi-agent, multi-model system combining Multi-Teacher On-Policy Distillation (MOPD) with closed-loop evaluation.
+- Modern LLM post-training methods.
+- Tahakom: 11,000+ employees, using AI for public safety at scale since 2015 (20,000+ AI-embedded CCTVs, drones and satellites); fully owned by the Saudi Public Investment Fund (PIF).
+
+### Artificial Intelligence Specialist — Google (Jul 2024 – Jun 2025)
+
+- Member of the global Applied AI Engineering team (Blackbelt), on strategic projects across Europe, the Middle East, Africa and Asia-Pacific.
+- Worked with customers and local Google teams in Japan, France, Qatar, the UAE, India, Germany and China, and daily with the Applied AI Engineering leadership in the US.
+- Mainly AI infrastructure mega-projects; also a code contributor to a neural-network library with the DeepMind team.
+- Spoke twice on agentic AI at LEAP 2025 in Riyadh.
+
+### Artificial Intelligence Advisor — Ministry of Communications and Information Technology (Aug 2022 – Jul 2024)
+
+- Advisor for AI startups: strategy, technical guidance and scaling.
 
 ### Head of Artificial Intelligence — Fathom.io
-Leading a 20-member AI team within a 70-employee startup. Backed by Aramco (Wa'ed Ventures).
+
+- Led a 20-member AI team in a 70-person startup backed by Aramco (Wa'ed Ventures).
 
 ### Artificial Intelligence Advisor — Council of Health Insurance
-Advisor to the Director of AI, providing strategic and technical guidance on AI initiatives.
 
-### Artificial Intelligence Advisor — Saudi Data and Artificial Intelligence Authority (SDAIA)
-Advisor to the General Manager of Studies, providing strategic insights and guidance on AI projects.
+- Advisor to the Director of AI.
+
+### Artificial Intelligence Advisor — Saudi Data and AI Authority (SDAIA)
+
+- Advisor to the General Manager of Studies.
 
 ### Deep Learning Engineer — Elm Company
-Led a one-year project focused on developing a complex AI solution.
+
+- Led a one-year project building a complex AI solution.
 
 ### Software Engineer — Harf Information Technology
-Software Engineer working remotely, developing and maintaining software solutions.
 
-## Open Source Contributions
+- Built and maintained software, remotely.
 
-- Keras 3.0 (multi-framework artificial neural networks): top contributor, ranked ~21st — https://github.com/keras-team/keras — contributor graph: https://github.com/keras-team/keras/graphs/contributors — 5,000+ lines of code.
-- Google Generative AI Python SDK: top 9th contributor — https://github.com/google-gemini/generative-ai-python — contributor graph: https://github.com/google-gemini/generative-ai-python/graphs/contributors
+## Open source
 
-## Kaggle Competitions
+- [Keras 3](https://github.com/keras-team/keras): top-21 contributor, 5,000+ lines of code (multi-framework: PyTorch, TensorFlow, JAX) ([contributors](https://github.com/keras-team/keras/graphs/contributors))
+- [Google Generative AI Python SDK](https://github.com/google-gemini/generative-ai-python): top-9 contributor ([contributors](https://github.com/google-gemini/generative-ai-python/graphs/contributors))
 
-- Participated in 150+ Kaggle competitions: https://www.kaggle.com/faisalalsrheed/competitions
-- Ranked within the top 300 globally on Kaggle: https://www.kaggle.com/rankings?group=competitions (there are ~19 million Kaggle user accounts).
+## Kaggle
 
-## Podcast and Talks
+- [150+ competitions](https://www.kaggle.com/faisalalsrheed), [top 300 worldwide (of ~19 million Kaggle accounts)](https://www.kaggle.com/rankings?group=competitions)
 
-- Dubai Future Podcast: https://www.youtube.com/watch?v=jlCdvLfD3Vg
-- Google Cloud at LEAP 2025: https://cloud.google.com/events/leap25
+## Talks
+
+- [Agentic AI talks at LEAP 2025, Riyadh (Google Cloud)](https://cloud.google.com/events/leap25)
+- [Dubai Future Podcast](https://www.youtube.com/watch?v=jlCdvLfD3Vg)
 
 ## Education
 
-All higher education completed in the United Kingdom (10 years total):
+- All higher education in the United Kingdom (10 years).
+- PhD in Artificial Intelligence (multi-agent AI systems)
+- MSc in Advanced Computing and Management
+- BSc in Computer Systems Administration
+- 223 online courses completed (list on LinkedIn)
 
-- PhD in Artificial Intelligence (AI Agents / Multi-Agent AI systems)
-- Master's Degree (MSc) in Advanced Computing and Management
-- Bachelor's Degree (BSc) in Computer Systems Administration
+## Links
 
-## Online Courses
+- [LinkedIn](https://www.linkedin.com/in/faisalalsrheed)
+- [GitHub](https://github.com/Faisal-Alsrheed)
+- [Kaggle](https://www.kaggle.com/faisalalsrheed)
 
-223 online courses completed to date. The full list is available on LinkedIn.
+## Notes
 
-## Connect
-
-- Kaggle: https://www.kaggle.com/faisalalsrheed
-- LinkedIn: https://www.linkedin.com/in/faisalalsrheed
-- GitHub: https://github.com/Faisal-Alsrheed
-- Twitter/X: @FaisalAlsrheed was deactivated in August 2024.
-
-## Areas of Expertise
-
-Agentic AI, multi-agent systems, generative AI, large language models, deep learning, applied AI engineering, AI strategy and advisory, technical leadership, Keras, Kaggle competitions.
+- The X/Twitter account @FaisalAlsrheed was deactivated in August 2024.
