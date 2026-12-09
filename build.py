@@ -21,28 +21,44 @@ def esc(s):
 
 
 def json_ld(p):
+    cur, past = p["experience"][0], p["experience"][1:]
+
+    def org(e):
+        o = {"@type": "Organization", "name": e["org"]}
+        if e.get("org_url"):
+            o["url"] = e["org_url"]
+        return o
+
+    def role(e):
+        r = {"@type": "OrganizationRole", "roleName": e["title"], "alumniOf": org(e)}
+        r.update({k: e[k] for k in ("start", "end") if k in e})
+        if "start" in r: r["startDate"] = r.pop("start")
+        if "end" in r: r["endDate"] = r.pop("end")
+        return r
+
+    current = {"@type": "EmployeeRole", "roleName": cur["title"], "worksFor": org(cur)}
+    if cur.get("start"):
+        current["startDate"] = cur["start"]
     person = {
         "@type": "Person",
         "@id": p["url"] + "#person",
         "name": p["name"],
+        "givenName": p["first_name"],
+        "familyName": p["last_name"],
         "alternateName": p["name_ar"],
         "url": p["url"],
-        "jobTitle": p["headline"].split(" at ")[0],
+        "jobTitle": cur["title"],
         "description": p["summary"],
-        "worksFor": {"@type": "Organization", "name": p["experience"][0]["org"]},
+        "worksFor": [org(cur), current],
+        "hasOccupation": {"@type": "Occupation", "name": cur["title"],
+                          "occupationLocation": {"@type": "City", "name": p["location"]}},
         "homeLocation": {"@type": "Place", "name": p["location"]},
-        "birthPlace": {"@type": "Place", "name": p["home_town"]},
         "nationality": {"@type": "Country", "name": "Saudi Arabia"},
-        "alumniOf": [dict({"@type": "CollegeOrUniversity"}, **a) for a in p["education"]["alumni"]],
+        "alumniOf": [dict({"@type": "CollegeOrUniversity"}, **a) for a in p["education"]["alumni"]]
+                    + [role(e) for e in past],
         "hasCredential": [
             {"@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "name": d}
             for d in p["education"]["degrees"]
-        ],
-        "hasOccupation": [
-            dict({"@type": "Role", "roleName": e["title"], "name": e["org"]},
-                 **({"startDate": e["start"]} if "start" in e else {}),
-                 **({"endDate": e["end"]} if "end" in e else {}))
-            for e in p["experience"]
         ],
         "knowsAbout": p["knows_about"],
         "sameAs": [l["url"] for l in p["links"]],
@@ -50,11 +66,14 @@ def json_ld(p):
     page = {
         "@context": "https://schema.org",
         "@type": "ProfilePage",
+        "@id": p["url"],
         "url": p["url"],
+        "name": f'{p["name"]} — {p["headline"]}',
+        "inLanguage": "en",
         "dateModified": p["updated"],
         "mainEntity": person,
     }
-    return json.dumps(page, ensure_ascii=False, indent=2)
+    return json.dumps(page, ensure_ascii=False, indent=2).replace("</", "<\\/")
 
 
 def render_html(p):
@@ -110,8 +129,10 @@ def render_html(p):
   <meta property="og:title" content="{esc(title)}">
   <meta property="og:description" content="{esc(desc)}">
   <meta property="og:url" content="{esc(p["url"])}">
-  <meta property="profile:first_name" content="Faisal">
-  <meta property="profile:last_name" content="Alsrheed">
+  <meta property="profile:first_name" content="{esc(p["first_name"])}">
+  <meta property="profile:last_name" content="{esc(p["last_name"])}">
+  <meta property="og:site_name" content="{esc(p["name"])}">
+  <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="{esc(title)}">
   <meta name="twitter:description" content="{esc(desc)}">
@@ -143,33 +164,33 @@ def render_html(p):
     </section>
 
     <section id="experience">
-      <h2><span>01</span> Experience</h2>
+      <h2><span aria-hidden="true">01</span> Experience</h2>
 {chr(10).join(roles)}
     </section>
 
     <section id="open-source">
-      <h2><span>02</span> Open source</h2>
+      <h2><span aria-hidden="true">02</span> Open source</h2>
       <ul class="list">
 {oss}
       </ul>
     </section>
 
     <section id="kaggle">
-      <h2><span>03</span> Kaggle</h2>
+      <h2><span aria-hidden="true">03</span> Kaggle</h2>
       <ul class="list">
         <li><a href="{esc(k["profile"])}">{esc(k["competitions"])} competitions</a> · <a href="{esc(k["rank_url"])}">{esc(k["rank"])}</a></li>
       </ul>
     </section>
 
     <section id="talks">
-      <h2><span>04</span> Talks</h2>
+      <h2><span aria-hidden="true">04</span> Talks</h2>
       <ul class="list">
 {talks}
       </ul>
     </section>
 
     <section id="education">
-      <h2><span>05</span> Education</h2>
+      <h2><span aria-hidden="true">05</span> Education</h2>
       <p>{esc(p["education"]["note"])}</p>
       <ul class="list">
 {degrees}
@@ -178,7 +199,7 @@ def render_html(p):
     </section>
 
     <section id="connect">
-      <h2><span>06</span> Connect</h2>
+      <h2><span aria-hidden="true">06</span> Connect</h2>
       <div class="links">
 {links}
       </div>
@@ -194,9 +215,7 @@ def render_html(p):
 def render_llms(p, full=False):
     L = [f'# {p["name"]}' + (" — Full Profile" if full else ""), "", f'> {p["summary"]}', ""]
     L += [f'Last updated: {p["updated"]}. Website: {p["url"]}', ""]
-    if not full:
-        L += [f'For the full profile, see [llms-full.txt]({p["url"]}llms-full.txt).', ""]
-    L += ["## About", "",
+    L += ([] if not full else ["## About", ""]) + [
           f'- **Name:** {p["name"]} ({p["name_ar"]})',
           f'- **Current role:** {p["headline"]}',
           f'- **Based in:** {p["location"]} (from {p["home_town"]})',
@@ -217,6 +236,8 @@ def render_llms(p, full=False):
     L += ["## Education", "", f'- {p["education"]["note"]}'] + [f"- {d}" for d in p["education"]["degrees"]] + [f'- {p["education"]["courses"]}', ""]
     L += ["## Links", ""] + [f'- [{l["name"]}]({l["url"]})' for l in p["links"]] + [""]
     L += ["## Notes", ""] + [f"- {n}" for n in p["notes"]] + [""]
+    if not full:
+        L += ["## Optional", "", f'- [Full profile]({p["url"]}llms-full.txt): complete experience, open source, talks and education', ""]
     return "\n".join(L)
 
 
@@ -238,14 +259,16 @@ def main():
         "sitemap.xml": render_sitemap(p),
     }
     if "--check" in sys.argv:
-        stale = [n for n, t in out.items() if (ROOT / n).read_text(encoding="utf-8") != t]
+        stale = [n for n, t in out.items()
+                 if not (ROOT / n).exists() or (ROOT / n).read_text(encoding="utf-8") != t]
         if stale:
             print("Out of date (run python3 build.py):", ", ".join(stale))
             sys.exit(1)
         print("All generated files are up to date.")
         return
     for n, t in out.items():
-        (ROOT / n).write_text(t, encoding="utf-8")
+        with open(ROOT / n, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(t)
         print("wrote", n)
 
 

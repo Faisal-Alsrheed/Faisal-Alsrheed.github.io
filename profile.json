@@ -7,7 +7,7 @@
   "tagline": "Ex-Googler · PhD in AI (multi-agent systems) · Hands-on AI builder",
   "location": "Riyadh, Saudi Arabia",
   "home_town": "Hail, Saudi Arabia",
-  "summary": "Faisal Alsrheed is Director of Agentic AI & LLM at Tahakom in Riyadh, Saudi Arabia. He has 15 years of experience, from software engineer to AI leader, including a year at Google on the global Applied AI Engineering team (Blackbelt). He holds a PhD in Artificial Intelligence (multi-agent systems) from the United Kingdom, is a top-21 contributor to Keras 3, and ranks in the top 300 on Kaggle worldwide.",
+  "summary": "Faisal Alsrheed is Director of Agentic AI & LLM at Tahakom in Riyadh, Saudi Arabia. He has 15 years of experience, from software engineer to AI leader, including a year at Google on the global Applied AI Engineering team (Blackbelt). He has led a team of 22 AI engineers, holds a PhD in Artificial Intelligence (multi-agent systems) from the United Kingdom, is a top-21 contributor to Keras 3, and ranks in the top 300 on Kaggle worldwide.",
   "stats": [
     {
       "value": "15",
@@ -37,6 +37,7 @@
         "Training Mixture-of-Experts (MoE) agentic LLMs from scratch on Kubernetes.",
         "Running one million experiments to discover novel LLM architectures with an evolutionary coding framework (OpenEvolve + NVIDIA Megatron-Core).",
         "Fine-tuned a 2.8-trillion-parameter open-source vision-language model for domain-specific image understanding.",
+        "Leads AI agent projects across the AI division: oversaw a cross-functional team of 150+ and directly managed 22 AI agent engineers.",
         "Generated 10M synthetic images from 600k curated image-text pairs with an automated pipeline.",
         "Agentic CCTV camera: a vision-language model that learns what is normal and abnormal and works with other cameras as a multi-agent system.",
         "Loop Engineering: AI coding agents from different leading models collaborate, debate, review code and build software through GitHub, like human engineers.",
@@ -55,9 +56,11 @@
       "end": "2025-06",
       "points": [
         "Member of the global Applied AI Engineering team (Blackbelt), on strategic projects across Europe, the Middle East, Africa and Asia-Pacific.",
+        "Worked with customers and local Google teams in Japan, France, Qatar, the UAE, India, Germany and China, and daily with the Applied AI Engineering leadership in the US.",
         "Mainly AI infrastructure mega-projects; also a code contributor to a neural-network library with the DeepMind team.",
         "Spoke twice on agentic AI at LEAP 2025 in Riyadh."
-      ]
+      ],
+      "org_url": "https://about.google/"
     },
     {
       "title": "Artificial Intelligence Advisor",
@@ -122,7 +125,7 @@
   "kaggle": {
     "profile": "https://www.kaggle.com/faisalalsrheed",
     "competitions": "150+",
-    "rank": "top 300 worldwide",
+    "rank": "top 300 worldwide (of ~19 million Kaggle accounts)",
     "rank_url": "https://www.kaggle.com/rankings?group=competitions"
   },
   "talks": [
@@ -179,5 +182,7 @@
   ],
   "notes": [
     "The X/Twitter account @FaisalAlsrheed was deactivated in August 2024."
-  ]
+  ],
+  "first_name": "Faisal",
+  "last_name": "Alsrheed"
 }
