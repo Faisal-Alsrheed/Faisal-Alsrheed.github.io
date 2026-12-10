@@ -59,6 +59,21 @@
     for (i0 = 0; i0 < items.length; i0++) io.observe(items[i0]);
   } else revealAll();
   W.addEventListener("beforeprint", revealAll);
+
+  /* the agent team: pulses run only while the diagram is on screen; when it scrolls
+     into view the Agent Field's particles gather around its nodes (set up below) */
+  var team = D.querySelector(".team"), gather = null, gatherAt = -1e9;
+  if (team && "IntersectionObserver" in W) {
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        team.classList.toggle("live", e.isIntersecting);
+        if (e.isIntersecting && e.intersectionRatio >= 0.5 && gather && !D.hidden && now() - gatherAt > 15000) {
+          gatherAt = now();
+          try { gather(); } catch (er) { warn(er); }
+        }
+      });
+    }, { threshold: [0, 0.5] }).observe(team);
+  } else if (team) team.classList.add("live");
   if (reduce) { nameIn(); return; }
 
   /* ------------------------- the pointer: director ------------------------- */
@@ -715,6 +730,20 @@
     if (nav) { tele = D.createElement("span"); tele.className = "fx-tele"; tele.setAttribute("aria-hidden", "true"); nav.appendChild(tele); }
   }
 
+  // the team diagram scrolled into view: nearby agents form a ring around each node, then go back to work
+  gather = function () {
+    var cards = D.querySelectorAll(".team .node"), pts = [], cx = 0, cy = 0, n = 0, GAP = 10, STEP = 16;
+    for (var i = 0; i < cards.length; i++) {
+      var r = cards[i].getBoundingClientRect();
+      if (r.bottom < 0 || r.top > W.innerHeight || !r.width) continue;
+      var L = r.left - GAP, T0 = r.top - GAP, Wc = r.width + GAP * 2, Hc = r.height + GAP * 2;
+      cx += L + Wc / 2; cy += T0 + Hc / 2; n++;
+      for (var u = 0; u < Wc; u += STEP) { pts.push(L + u, T0, L + Wc - u, T0 + Hc); }
+      for (var v = 0; v < Hc; v += STEP) { pts.push(L, T0 + Hc - v, L + Wc, T0 + v); }
+    }
+    if (n) swarm.task(pts, cx / n, cy / n);
+  };
+
   var VERBS = ["TRAIN", "REVIEW", "SHIP", "EVAL", "DEPLOY", "SCALE", "TEST", "BUILD"], vi = 0, lastOrder = "—";
   function directive(cx, cy) {
     var w = { x: cx, y: cy, age: 0, id: ++wid, n: 0, label: null };
@@ -735,6 +764,7 @@
   }
   D.addEventListener(touch ? "click" : "pointerdown", function (e) {
     if (e.button) return;
+    if (e.target && e.target.closest && e.target.closest(".team summary")) return;   // opening a role card is not an order
     if (touch) setPointer(e.clientX, e.clientY, e.target);
     directive(e.clientX, e.clientY);
   });
