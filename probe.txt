@@ -1,0 +1,1 @@
+Feature probe web code: WEB-875C7EAE (posted 10 Dec 2026 for a test of coding-agent CLIs; safe to delete)
