@@ -739,7 +739,7 @@
     directive(e.clientX, e.clientY);
   });
 
-  // the intro: agents stream in and spell the name, then the real text sweeps in as they lift off
+  // the intro: agents stream in and spell the name over the real text (always visible), which glows as they lift off
   var T = 0, nameAt = -1, relAt = -1, started = false;
   function startIntro() {
     if (started) return;
