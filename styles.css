@@ -294,9 +294,9 @@ h2 span { text-shadow: 0 0 12px rgba(167, 139, 250, 0.7); }
 }
 .node summary::-webkit-details-marker { display: none; }
 .node summary::after {                           /* a plus that turns into a minus: shows it opens */
-  content: "+"; margin-left: auto; color: var(--cyan); font: 500 1.125rem/1 "JetBrains Mono", monospace;
-}
-.node[open] summary::after { content: "\2212"; }
+  content: "+"; content: "+" / ""; margin-left: auto; color: var(--cyan); font: 500 1.125rem/1 "JetBrains Mono", monospace;
+}                                                /* empty alt text: the open/closed state is announced by <details> */
+.node[open] summary::after { content: "\2212"; content: "\2212" / ""; }
 .node summary:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 .node-dot {
   flex: none; width: 14px; height: 14px; border-radius: 50%;
@@ -319,7 +319,7 @@ h2 span { text-shadow: 0 0 12px rgba(167, 139, 250, 0.7); }
   }
   .pulse.p2 { animation-delay: 1.2s; }
   .pulse.p3 { animation-delay: 2.4s; }
-  .js .team:not(.live) .pulse { animation-play-state: paused; }
+  .js .team:not(.live) .pulse, .js .team:not(.live) .chips i { animation-play-state: paused; }
   .chips i { animation: pulse 2.4s ease-in-out infinite; }
   .chips i:nth-child(2) { animation-delay: 0.3s; }
   .chips i:nth-child(3) { animation-delay: 0.6s; }
@@ -330,4 +330,4 @@ h2 span { text-shadow: 0 0 12px rgba(167, 139, 250, 0.7); }
   92% { opacity: 1; }
   100% { top: calc(100% - 32px); opacity: 0; }
 }
-@media print { .pulse { display: none; } }
+@media print { .pulse { display: none; } .node p { display: block; } }
