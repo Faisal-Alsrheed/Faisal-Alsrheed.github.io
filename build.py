@@ -76,6 +76,30 @@ def json_ld(p):
     return json.dumps(page, ensure_ascii=False, indent=2).replace("</", "<\\/")
 
 
+def render_team(t):
+    """The agent team: native <details> role cards (no JavaScript needed), an inline SVG
+    for the connectors, and pulses that are CSS only (off under reduced motion)."""
+    nodes = []
+    for i, r in enumerate(t["roles"]):
+        chips = '<span class="chips" aria-hidden="true"><i></i><i></i><i></i></span>' if i == len(t["roles"]) - 1 else ""
+        nodes.append(
+            f'        <details class="node node-{esc(r["id"])}" name="team">\n'
+            f'          <summary><span class="node-dot" aria-hidden="true"></span>'
+            f'<span class="node-name">{esc(r["name"])}</span><span class="node-who">{esc(r["who"])}</span>{chips}</summary>\n'
+            f'          <p>{esc(r["text"])}</p>\n'
+            f'        </details>'
+        )
+    return (
+        f'      <p class="team-intro">{esc(t["intro"])} <span class="muted">{esc(t["hint"])}</span></p>\n'
+        f'      <div class="team">\n'
+        f'        <svg class="team-wire" role="img" aria-label="{esc(t["label"])}" viewBox="0 0 12 100" preserveAspectRatio="none" focusable="false">'
+        f'<line x1="6" y1="0" x2="6" y2="100"/></svg>\n'
+        f'        <span class="pulse" aria-hidden="true"></span><span class="pulse p2" aria-hidden="true"></span><span class="pulse p3" aria-hidden="true"></span>\n'
+        + "\n".join(nodes) + "\n"
+        f'      </div>'
+    )
+
+
 def render_html(p):
     title = f'{p["name"]} — {p["headline"]}'
     desc = p["summary"]
@@ -109,7 +133,7 @@ def render_html(p):
     links = "\n".join(f'      <a class="btn" href="{esc(l["url"])}" rel="me">{esc(l["name"])}</a>' for l in p["links"])
     nav = "".join(
         f'<a href="#{a}">{b}</a>' for a, b in
-        [("experience", "Experience"), ("open-source", "Open source"), ("kaggle", "Kaggle"),
+        [("experience", "Experience"), ("team", "Agent team"), ("open-source", "Open source"), ("kaggle", "Kaggle"),
          ("talks", "Talks"), ("education", "Education"), ("connect", "Connect")]
     )
     return f"""<!DOCTYPE html>
@@ -170,29 +194,34 @@ def render_html(p):
 {chr(10).join(roles)}
     </section>
 
+    <section id="team">
+      <h2><span aria-hidden="true">02</span> {esc(p["agent_team"]["title"])}</h2>
+{render_team(p["agent_team"])}
+    </section>
+
     <section id="open-source">
-      <h2><span aria-hidden="true">02</span> Open source</h2>
+      <h2><span aria-hidden="true">03</span> Open source</h2>
       <ul class="list">
 {oss}
       </ul>
     </section>
 
     <section id="kaggle">
-      <h2><span aria-hidden="true">03</span> Kaggle</h2>
+      <h2><span aria-hidden="true">04</span> Kaggle</h2>
       <ul class="list">
         <li><a href="{esc(k["profile"])}">{esc(k["competitions"])} competitions</a> · <a href="{esc(k["rank_url"])}">{esc(k["rank"])}</a></li>
       </ul>
     </section>
 
     <section id="talks">
-      <h2><span aria-hidden="true">04</span> Talks</h2>
+      <h2><span aria-hidden="true">05</span> Talks</h2>
       <ul class="list">
 {talks}
       </ul>
     </section>
 
     <section id="education">
-      <h2><span aria-hidden="true">05</span> Education</h2>
+      <h2><span aria-hidden="true">06</span> Education</h2>
       <p>{esc(p["education"]["note"])}</p>
       <ul class="list">
 {degrees}
@@ -201,7 +230,7 @@ def render_html(p):
     </section>
 
     <section id="connect">
-      <h2><span aria-hidden="true">06</span> Connect</h2>
+      <h2><span aria-hidden="true">07</span> Connect</h2>
       <div class="links">
 {links}
       </div>
@@ -232,6 +261,8 @@ def render_llms(p, full=False):
             L.append(f'- **{e["title"]}**, {e["org"]}{d}: {e["points"][0]}')
     if not full:
         L.append("")
+    t = p["agent_team"]
+    L += [f'## {t["title"]}', "", t["intro"], ""] + [f'- **{r["name"]}** ({r["who"]}): {r["text"]}' for r in t["roles"]] + [""]
     L += ["## Open source", ""] + [f'- [{o["name"]}]({o["url"]}): {o["note"]} ([contributors]({o["proof"]}))' for o in p["open_source"]] + [""]
     k = p["kaggle"]
     L += ["## Kaggle", "", f'- [{k["competitions"]} competitions]({k["profile"]}), [{k["rank"]}]({k["rank_url"]})', ""]

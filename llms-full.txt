@@ -2,7 +2,7 @@
 
 > Faisal Alsrheed is Director of Agentic AI & LLM at Tahakom in Riyadh, Saudi Arabia. He has 15 years of experience, from software engineer to AI leader, including a year at Google on the global Applied AI Engineering team (Blackbelt). He holds a PhD in Artificial Intelligence (multi-agent systems) from the United Kingdom, is a top-21 contributor to Keras 3, and ranks in the top 300 on Kaggle worldwide.
 
-Last updated: 2026-12-09. Website: https://faisal-alsrheed.github.io/
+Last updated: 2026-12-10. Website: https://faisal-alsrheed.github.io/
 
 ## About
 
@@ -57,6 +57,14 @@ Last updated: 2026-12-09. Website: https://faisal-alsrheed.github.io/
 ### Software Engineer — Harf Information Technology
 
 - Built and maintained software, remotely.
+
+## Working with AI agents
+
+One way of working: a human sets the direction, one AI agent runs the work, and other AI agents review it.
+
+- **Director** (Faisal, a human): Sets the direction and approves the decisions that matter.
+- **Manager agent** (one AI agent): Runs the day-to-day work and is the only agent that writes code.
+- **Advisor agents** (AI agents from several vendors): Review the work and propose changes in comments, which the Manager checks before using.
 
 ## Open source
 
