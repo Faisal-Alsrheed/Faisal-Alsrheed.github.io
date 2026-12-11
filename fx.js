@@ -9,13 +9,16 @@
  *     lead -> workers. A click gives an order: nearby agents spell the task.
  *  3. Interface: 3D tilt, magnetic buttons, decoding headings, a reticle and
  *     a live telemetry panel.
- * Motion is off under prefers-reduced-motion; quality adapts to the device.
+ * Motion is off under prefers-reduced-motion and with Data Saver on; quality adapts to the device
+ * (phones: fewer agents, fewer pixels, about 30 frames a second).
  * ?fxforce (for testing) keeps full quality, even on software rendering. */
 (function () {
   "use strict";
   var W = window, D = document, root = D.documentElement;
   function mq(q) { return !!(W.matchMedia && W.matchMedia(q).matches); }
   var reduce = mq("(prefers-reduced-motion: reduce)");
+  // Data Saver / "reduce data" on: the plain page, as with reduced motion (the field is decoration only)
+  var save = !!((W.navigator.connection && W.navigator.connection.saveData) || mq("(prefers-reduced-data: reduce)"));
   var touch = mq("(hover: none), (pointer: coarse)");
   var force = /[?&]fxforce\b/.test(W.location.search);
   root.classList.add("js");
@@ -96,7 +99,7 @@
       });
     }, { threshold: [0, 0.5] }).observe(team);
   } else if (team) team.classList.add("live");
-  if (reduce) { nameIn(); return; }
+  if (reduce || save) { nameIn(); return; }
 
   /* ------------------------- the pointer: director ------------------------- */
   var P = { x: 0, y: 0, sx: 0, sy: 0, rx: 0, ry: 0, vx: 0, vy: 0, on: false, seen: false, over: false, hot: false, t: 0 };
@@ -350,13 +353,13 @@
     function anchor() { return touch ? [Wd * 0.72, Ht * 0.88] : [Wd * 0.74, Ht * 0.36]; }
     function resize() {
       var ow = Wd, oh = Ht;
-      dpr = Math.min(W.devicePixelRatio || 1, 2);
+      dpr = Math.min(W.devicePixelRatio || 1, touch ? 1.5 : 2);   // phones: soft glows need no more pixels, and each one costs fill
       Wd = W.innerWidth; Ht = W.innerHeight;
       c.width = Math.round(Wd * dpr); c.height = Math.round(Ht * dpr);
       if (ow && oh && (ow !== Wd || oh !== Ht)) {
         for (var i = 0; i < N; i++) { x[i] *= Wd / ow; y[i] *= Ht / oh; hx[i] *= Wd / ow; hy[i] *= Ht / oh; }
       }
-      var want = Math.round(Math.max(touch ? 260 : 520, Math.min(CAP, Wd * Ht / 700)));
+      var want = Math.round(Math.max(touch ? 260 : 520, Math.min(CAP, Wd * Ht / (touch ? 900 : 700))));
       want = Math.min(want, limit);
       for (var j = N; j < want; j++) seed(j);
       N = want;
@@ -852,6 +855,8 @@
   function frame(ts) {
     rafId = 0;
     if (!running) return;
+    // phones: about 30 frames a second is smooth for drifting lights and halves the battery and main-thread cost
+    if (touch && !force && last && ts - last < 30) { rafId = W.requestAnimationFrame(frame); return; }
     var w0 = now();
     var dt = last ? Math.min(0.05, Math.max(0.001, (ts - last) / 1000)) : 1 / 60;
     if (last) ema = ema * 0.94 + (ts - last) * 0.06;
