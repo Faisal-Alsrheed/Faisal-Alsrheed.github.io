@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "name": "Faisal Alsrheed",
   "name_ar": "فيصل سالم السرهيد",
   "url": "https://faisal-alsrheed.github.io/",
@@ -107,6 +107,32 @@
       ]
     }
   ],
+  "agent_team": {
+    "title": "Working with AI agents",
+    "intro": "One way of working: a human sets the direction, one AI agent runs the work, and other AI agents review it.",
+    "hint": "Open a role to read what it does.",
+    "label": "Diagram: the Director passes work to one Manager agent, which passes it to several Advisor agents for review.",
+    "roles": [
+      {
+        "id": "director",
+        "name": "Director",
+        "who": "Faisal, a human",
+        "text": "Sets the direction and approves the decisions that matter."
+      },
+      {
+        "id": "manager",
+        "name": "Manager agent",
+        "who": "one AI agent",
+        "text": "Runs the day-to-day work and is the only agent that writes code."
+      },
+      {
+        "id": "advisors",
+        "name": "Advisor agents",
+        "who": "AI agents from several vendors",
+        "text": "Review the work and propose changes in comments, which the Manager checks before using."
+      }
+    ]
+  },
   "open_source": [
     {
       "name": "Keras 3",
