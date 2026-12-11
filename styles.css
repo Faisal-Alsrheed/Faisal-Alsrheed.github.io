@@ -113,6 +113,8 @@ footer {
   text-align: center; padding: 28px 16px 40px; color: var(--muted);
   font: 500 0.75rem "JetBrains Mono", monospace; border-top: 1px solid var(--line);
 }
+/* links inside a line of text are underlined, not told apart by colour alone (WCAG 1.4.1) */
+footer a { text-decoration: underline; text-underline-offset: 3px; display: inline-block; padding: 14px 2px; }
 
 @keyframes rise { from { transform: translateY(14px); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .hero { animation: none; } html { scroll-behavior: auto; } }
@@ -331,3 +333,7 @@ h2 span { text-shadow: 0 0 12px rgba(167, 139, 250, 0.7); }
   100% { top: calc(100% - 32px); opacity: 0; }
 }
 @media print { .pulse { display: none; } .node p { display: block; } }
+
+/* phones: a larger touch area for links inside text (inline padding does not move the layout) */
+.org a { padding: 10px 0; }
+.list a { padding: 4px 0; }
