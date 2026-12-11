@@ -14,7 +14,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 1rem/1.65 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font: 1rem/1.65 "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
   overflow-wrap: break-word;   /* a long word wraps instead of running past the screen edge */
@@ -52,7 +52,7 @@ section { padding: 40px 0 8px; scroll-margin-top: 60px; }
 .hero { padding-top: 72px; animation: rise 0.8s ease-out both; }
 .kicker { font: 500 0.8125rem "JetBrains Mono", monospace; color: var(--cyan); margin: 0 0 12px; letter-spacing: 0.06em; }
 h1 {
-  font: 700 clamp(2.5rem, 8vw, 4.5rem)/1.05 "Space Grotesk", sans-serif;
+  font: 700 clamp(2rem, 7vw, 3.75rem)/1.1 Orbitron, "Space Grotesk", sans-serif; letter-spacing: 0.02em;
   margin: 0; letter-spacing: -0.02em;
   background: linear-gradient(90deg, #ffffff 0%, #c9f6ff 25%, var(--cyan) 50%, var(--violet) 75%, #ffffff 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
@@ -70,7 +70,7 @@ h1 {
   background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
   padding: 16px 14px; box-shadow: var(--glow);
 }
-.stats b { display: block; font: 700 1.625rem/1.1 "Space Grotesk", sans-serif; color: var(--cyan); }
+.stats b { display: block; font: 700 1.5rem/1.1 Orbitron, "Space Grotesk", sans-serif; color: var(--cyan); }
 .stats span { display: block; margin-top: 6px; font-size: 0.8125rem; color: var(--muted); line-height: 1.35; }
 
 .links { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -83,7 +83,7 @@ h1 {
 .btn:hover { border-color: var(--cyan); box-shadow: var(--glow); text-decoration: none; }
 
 h2 {
-  font: 700 1.375rem "Space Grotesk", sans-serif; margin: 0 0 18px;
+  font: 700 1.25rem Orbitron, "Space Grotesk", sans-serif; letter-spacing: 0.03em; margin: 0 0 18px;
   display: flex; align-items: center; gap: 12px;
 }
 h2 span { font: 500 0.8125rem "JetBrains Mono", monospace; color: var(--violet); }
