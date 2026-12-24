@@ -1,84 +1,109 @@
 # Faisal Alsrheed — Full Profile
 
-> Faisal Alsrheed is Director of Agentic AI & LLM at Tahakom in Riyadh, Saudi Arabia. He has 15 years of experience, from software engineer to AI leader, including a year at Google on the global Applied AI Engineering team (Blackbelt). He holds a PhD in Artificial Intelligence (multi-agent systems) from the United Kingdom, is a top-21 contributor to Keras 3, and ranks in the top 300 on Kaggle worldwide.
+## Executive Summary
 
-Last updated: 2026-12-12. Website: https://faisal-alsrheed.github.io/
+> Distinguished Applied AI Engineering Expert with 15 years of experience across software and applied AI engineering, developing AI projects at scale. Currently working with a GPU-accelerated supercomputer, with experience spanning startups to global technology companies such as Google. UK-educated in England (BSc, MSc and PhD), specializing in Artificial Intelligence and multi-agent systems (agentic AI) at doctoral level. Has led teams of up to 22 AI engineers. Open-source contributor to AI projects across Google, NVIDIA and Keras; participated in 151 Kaggle AI competitions, historically ranking among the global top 300, and completed 223 online courses.
+
+Last updated: 2026-12-23. Website: https://faisal-alsrheed.github.io/
 
 ## About
 
 - **Name:** Faisal Alsrheed (فيصل سالم السرهيد)
-- **Current role:** Director of Agentic AI & LLM at Tahakom
+- **Professional headline:** Distinguished Applied AI Engineering Expert
+- **Current role:** Senior AI Engineering Expert / Acting Director (LLM & Agentic), Tahakom (PIF Co.)
 - **Based in:** Riyadh, Saudi Arabia (from Hail, Saudi Arabia)
-- **Known for:** Agentic AI, Multi-agent systems, Large language models, Mixture-of-Experts, LLM pre-training and post-training, Synthetic data, Generative AI, Deep learning, Keras, HPC and Kubernetes for AI, AI strategy
+- **Known for:** Applied AI engineering, Agentic AI, Multi-agent systems, Large language models, Mixture-of-experts, LLM pre-training and post-training, Synthetic data, Generative AI, Deep learning, Keras, Kubernetes and Slurm, Distributed AI training, AI strategy
 
 ## Experience
 
-### Director of Agentic AI & LLM — Tahakom (Jun 2025 – present)
+### Senior AI Engineering Expert / Acting Director (LLM & Agentic) — Tahakom (PIF Co.) (Jun 2025 – present)
 
-- Leads moonshot AI initiatives on one of the world's most powerful GPU supercomputers, ranked 51st globally (TOP500, June 2026; the list is updated every June and November).
-- Training Mixture-of-Experts (MoE) agentic LLMs from scratch on Kubernetes.
-- Running one million experiments to discover novel LLM architectures with an evolutionary coding framework (OpenEvolve + NVIDIA Megatron-Core).
-- Fine-tuned a 2.8-trillion-parameter open-source vision-language model for domain-specific image understanding.
-- Generated 10M synthetic images from 600k curated image-text pairs with an automated pipeline.
-- Agentic CCTV camera: a vision-language model that learns what is normal and abnormal and works with other cameras as a multi-agent system.
-- Loop Engineering: AI coding agents from different leading models collaborate, debate, review code and build software through GitHub, like human engineers.
-- Agentic RAG: a retrieval system that reasons across 2M+ documents.
-- Trillions-token agentic synthetic data factory: a multi-agent, multi-model system combining Multi-Teacher On-Policy Distillation (MOPD) with closed-loop evaluation.
-- Modern LLM post-training methods.
-- Tahakom: 11,000+ employees, using AI for public safety at scale since 2015 (20,000+ AI-embedded CCTVs, drones and satellites); fully owned by the Saudi Public Investment Fund (PIF).
+- Act as Director of the LLM & Agentic AI Department, directly leading 22 AI engineers, and serve as Senior AI Engineering Expert across the broader AI organization.
+- Lead a cross-functional AI strike team for high-priority, technically complex projects under tight timelines.
+- Pre-trained a mixture-of-experts LLM from scratch over several months on a GPU-accelerated supercomputer ranked #51 globally in the June 2026 TOP500 list; lead its post-training and evaluation.
+- Developed a multi-teacher synthetic data factory with closed-loop, weakness-targeted generation.
+- Designed a multi-agent AI software factory comprising 21 AI coding-agent CLIs, using Git-based coordination.
+- Fine-tuned a large open-source vision-language model for domain-specific image understanding and developed synthetic-image generation workflows.
+- Developed an agentic camera concept using vision-language AI for anomaly detection and collaboration between cameras in a multi-agent system.
+- Built agentic retrieval-augmented generation (RAG) systems for document reasoning.
+- Explored LLM architectures through evolutionary architecture search.
+- Tahakom is a Saudi technology company owned by the Public Investment Fund (PIF).
+- [TOP500, June 2026 (historical ranking)](https://top500.org/lists/top500/list/2026/06/)
 
-### Artificial Intelligence Specialist — Google (Jul 2024 – Jun 2025)
+### AI Engineering Specialist — Google (Cloud & DeepMind, US team) (Jun 2024 – Jun 2025)
 
-- Member of the global Applied AI Engineering team (Blackbelt), on strategic projects across Europe, the Middle East, Africa and Asia-Pacific.
-- Worked with customers and local Google teams in Japan, France, Qatar, the UAE, India, Germany and China, and daily with the Applied AI Engineering leadership in the US.
-- Mainly AI infrastructure mega-projects; also a code contributor to a neural-network library with the DeepMind team.
+- Member of the global Applied AI Engineering (Blackbelt) team, delivering strategic projects across EMEA and APAC in daily collaboration with US engineering leadership.
+- Worked on AI infrastructure projects with customers and local Google teams in Japan, France, Qatar, UAE, India and Germany.
+- Contributed code to a neural-network library through a Google DeepMind project.
 - Spoke twice on agentic AI at LEAP 2025 in Riyadh.
+
+### Head of Artificial Intelligence — Fathom (Aramco-backed startup) (Jul 2019 – Oct 2023)
+
+- Led a 20-member AI team within an Aramco-backed (Wa’ed Ventures) startup, advancing applied AI engineering and product development for industrial and oil-and-gas use cases.
+
+### Artificial Intelligence Engineer — Elm Company (Jun 2019 – Jun 2020)
+
+- Led a one-year project developing a complex applied AI solution.
+
+### Artificial Intelligence Advisor — Saudi Electronic University (Jun 2015 – Aug 2024)
+
+- Led the design, development and deployment of major AI projects.
+- Developed Masalam, a Saudi Arabic-dialect conversational robot prototype, featured internationally by Reuters and BBC Arabic in 2018.
+- [BBC Arabic (2018)](https://www.bbc.com/arabic/tv-and-radio-44768413)
+- [Reuters video, published by The Washington Post (2018)](https://www.washingtonpost.com/video/world/saudi-researcher-creates-worlds-first-arabic-speaking-robot/2018/05/30/d7fb0d8e-63f7-11e8-81ca-bb14593acaa6_video.html)
 
 ### Artificial Intelligence Advisor — Ministry of Communications and Information Technology (Aug 2022 – Jul 2024)
 
-- Advisor for AI startups: strategy, technical guidance and scaling.
+- Advised AI startups on strategy, development, deployment and scaling.
 
-### Head of Artificial Intelligence — Fathom.io
+### Artificial Intelligence Advisor — Council of Health Insurance (Apr – Jul 2023)
 
-- Led a 20-member AI team in a 70-person startup backed by Aramco (Wa'ed Ventures).
+- Advised the Director of AI on strategy and technical initiatives.
 
-### Artificial Intelligence Advisor — Council of Health Insurance
+### Artificial Intelligence Advisor — Saudi Data and AI Authority (SDAIA) (Oct – Dec 2022)
 
-- Advisor to the Director of AI.
+- Advised the General Manager of Studies on AI projects.
 
-### Artificial Intelligence Advisor — Saudi Data and AI Authority (SDAIA)
+### Software Engineer — Harf Information Technology (Remote) (May 2011 – Jun 2015)
 
-- Advisor to the General Manager of Studies.
+- Developed and maintained full-stack software solutions.
 
-### Deep Learning Engineer — Elm Company
+## Education
 
-- Led a one-year project building a complex AI solution.
+- UK-educated in England; primary education in Hail, Saudi Arabia.
+- PhD in Artificial Intelligence (multi-agent systems) — Liverpool John Moores University, UK, 2010–2014
+- MSc in Advanced Computing and Management — University of Leeds, UK, 2007–2009
+- BSc in Computer Systems — University of Bradford, UK, 2005–2007
 
-### Software Engineer — Harf Information Technology
+## Publications
 
-- Built and maintained software, remotely.
+- [Intelligent Agents for Automated Cloud Computing Negotiation](https://researchonline.ljmu.ac.uk/id/eprint/330/) — IEEE ICMCS, 2014
+- [Automated Service Level Agreement Negotiation for Cloud Robotics](https://researchonline.ljmu.ac.uk/id/eprint/4339/) — 7th Saudi Students Scientific Conference, University of Edinburgh, 2014 (listed in doctoral thesis)
+- [Rubinstein’s Alternating Offers Protocol for Automated Cloud Computing Negotiation](https://researchonline.ljmu.ac.uk/id/eprint/4339/) — PGNet 2013, Liverpool (listed in doctoral thesis)
+- [Contribution to Agents-Based Negotiation and Monitoring of Cloud Computing Service Level Agreement](https://researchonline.ljmu.ac.uk/id/eprint/4339/) — PhD thesis, Liverpool John Moores University, 2014
 
-## Open source
+## Open Source Contributions & Global AI Competitions
 
-- [Keras 3](https://github.com/keras-team/keras): top-21 contributor, 5,000+ lines of code (multi-framework: PyTorch, TensorFlow, JAX) ([contributors](https://github.com/keras-team/keras/graphs/contributors))
-- [Google Generative AI Python SDK](https://github.com/google-gemini/generative-ai-python): top-9 contributor ([contributors](https://github.com/google-gemini/generative-ai-python/graphs/contributors))
+Open-source contributor to multiple AI projects across Google, NVIDIA and Keras, with 50 merged pull requests as of December 2026.
 
-## Kaggle
+- [Keras / Keras Core](https://github.com/keras-team/keras): Merged contributions ([proof](https://github.com/keras-team/keras/pulls?q=is%3Apr+is%3Amerged+author%3AFaisal-Alsrheed))
+- [Google Generative AI Python SDK](https://github.com/google-gemini/generative-ai-python): Merged contributions ([proof](https://github.com/google-gemini/generative-ai-python/pulls?q=is%3Apr+is%3Amerged+author%3AFaisal-Alsrheed))
+- [NVIDIA NeMo AutoModel](https://github.com/NVIDIA-NeMo/Automodel): Merged contributions ([proof](https://github.com/NVIDIA-NeMo/Automodel/pulls?q=is%3Apr+is%3Amerged+author%3AFaisal-Alsrheed))
 
-- [150+ competitions](https://www.kaggle.com/faisalalsrheed), [top 300 worldwide (of ~19 million Kaggle accounts)](https://www.kaggle.com/rankings?group=competitions)
+- [151 Kaggle competitions](https://www.kaggle.com/faisalalsrheed), [historically ranked in the global top 300](https://www.kaggle.com/rankings?group=competitions)
+- 223 online courses completed (list on LinkedIn).
+
+## Technical Stack
+
+- Kubernetes and Slurm
+- NVIDIA NeMo (RL, Data Designer, Curator, Evaluator) and Megatron-Core
+- Distributed PyTorch (DDP/NCCL), vLLM, mixture-of-experts (MoE)
+- LLM pre-training, post-training and reinforcement learning
 
 ## Talks
 
 - [Agentic AI talks at LEAP 2025, Riyadh (Google Cloud)](https://cloud.google.com/events/leap25)
 - [Dubai Future Podcast](https://www.youtube.com/watch?v=jlCdvLfD3Vg)
-
-## Education
-
-- All higher education in the United Kingdom (10 years).
-- PhD in Artificial Intelligence (multi-agent AI systems)
-- MSc in Advanced Computing and Management
-- BSc in Computer Systems Administration
-- 223 online courses completed (list on LinkedIn)
 
 ## Links
 

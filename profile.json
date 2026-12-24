@@ -1,65 +1,112 @@
 {
-  "updated": "2026-12-12",
+  "updated": "2026-12-23",
   "name": "Faisal Alsrheed",
   "name_ar": "فيصل سالم السرهيد",
   "url": "https://faisal-alsrheed.github.io/",
-  "headline": "Director of Agentic AI & LLM at Tahakom",
-  "tagline": "Ex-Googler · PhD in AI (multi-agent systems) · Hands-on AI builder",
+  "headline": "Distinguished Applied AI Engineering Expert",
+  "tagline": "Senior AI Engineering Expert / Acting Director (LLM & Agentic AI), Tahakom | Ex-Googler | UK-educated PhD",
   "location": "Riyadh, Saudi Arabia",
   "home_town": "Hail, Saudi Arabia",
-  "summary": "Faisal Alsrheed is Director of Agentic AI & LLM at Tahakom in Riyadh, Saudi Arabia. He has 15 years of experience, from software engineer to AI leader, including a year at Google on the global Applied AI Engineering team (Blackbelt). He holds a PhD in Artificial Intelligence (multi-agent systems) from the United Kingdom, is a top-21 contributor to Keras 3, and ranks in the top 300 on Kaggle worldwide.",
+  "summary": "Distinguished Applied AI Engineering Expert with 15 years of experience across software and applied AI engineering, developing AI projects at scale. Currently working with a GPU-accelerated supercomputer, with experience spanning startups to global technology companies such as Google. UK-educated in England (BSc, MSc and PhD), specializing in Artificial Intelligence and multi-agent systems (agentic AI) at doctoral level. Has led teams of up to 22 AI engineers. Open-source contributor to AI projects across Google, NVIDIA and Keras; participated in 151 Kaggle AI competitions, historically ranking among the global top 300, and completed 223 online courses.",
   "stats": [
     {
       "value": "15",
-      "label": "years in software & AI"
+      "label": "years in software & applied AI"
     },
     {
-      "value": "PhD",
-      "label": "in AI, multi-agent systems (UK)"
+      "value": "22",
+      "label": "AI engineers led"
     },
     {
-      "value": "Top 21",
-      "label": "Keras 3 contributor"
+      "value": "50",
+      "label": "merged open-source pull requests"
     },
     {
       "value": "Top 300",
-      "label": "Kaggle, worldwide"
+      "label": "historical Kaggle global rank"
     }
   ],
   "experience": [
     {
-      "title": "Director of Agentic AI & LLM",
-      "org": "Tahakom",
+      "title": "Senior AI Engineering Expert / Acting Director (LLM & Agentic)",
+      "org": "Tahakom (PIF Co.)",
       "dates": "Jun 2025 – present",
       "start": "2025-06",
       "points": [
-        "Leads moonshot AI initiatives on one of the world's most powerful GPU supercomputers, ranked 51st globally (TOP500, June 2026; the list is updated every June and November).",
-        "Training Mixture-of-Experts (MoE) agentic LLMs from scratch on Kubernetes.",
-        "Running one million experiments to discover novel LLM architectures with an evolutionary coding framework (OpenEvolve + NVIDIA Megatron-Core).",
-        "Fine-tuned a 2.8-trillion-parameter open-source vision-language model for domain-specific image understanding.",
-        "Generated 10M synthetic images from 600k curated image-text pairs with an automated pipeline.",
-        "Agentic CCTV camera: a vision-language model that learns what is normal and abnormal and works with other cameras as a multi-agent system.",
-        "Loop Engineering: AI coding agents from different leading models collaborate, debate, review code and build software through GitHub, like human engineers.",
-        "Agentic RAG: a retrieval system that reasons across 2M+ documents.",
-        "Trillions-token agentic synthetic data factory: a multi-agent, multi-model system combining Multi-Teacher On-Policy Distillation (MOPD) with closed-loop evaluation.",
-        "Modern LLM post-training methods."
+        "Act as Director of the LLM & Agentic AI Department, directly leading 22 AI engineers, and serve as Senior AI Engineering Expert across the broader AI organization.",
+        "Lead a cross-functional AI strike team for high-priority, technically complex projects under tight timelines.",
+        "Pre-trained a mixture-of-experts LLM from scratch over several months on a GPU-accelerated supercomputer ranked #51 globally in the June 2026 TOP500 list; lead its post-training and evaluation.",
+        "Developed a multi-teacher synthetic data factory with closed-loop, weakness-targeted generation.",
+        "Designed a multi-agent AI software factory comprising 21 AI coding-agent CLIs, using Git-based coordination.",
+        "Fine-tuned a large open-source vision-language model for domain-specific image understanding and developed synthetic-image generation workflows.",
+        "Developed an agentic camera concept using vision-language AI for anomaly detection and collaboration between cameras in a multi-agent system.",
+        "Built agentic retrieval-augmented generation (RAG) systems for document reasoning.",
+        "Explored LLM architectures through evolutionary architecture search."
       ],
-      "about": "Tahakom: 11,000+ employees, using AI for public safety at scale since 2015 (20,000+ AI-embedded CCTVs, drones and satellites); fully owned by the Saudi Public Investment Fund (PIF).",
-      "org_url": "https://www.tahakom.com/"
+      "about": "Tahakom is a Saudi technology company owned by the Public Investment Fund (PIF).",
+      "org_url": "https://www.tahakom.com/",
+      "references": [
+        {
+          "name": "TOP500, June 2026 (historical ranking)",
+          "url": "https://top500.org/lists/top500/list/2026/06/"
+        }
+      ]
     },
     {
-      "title": "Artificial Intelligence Specialist",
-      "org": "Google",
-      "dates": "Jul 2024 – Jun 2025",
-      "start": "2024-07",
+      "title": "AI Engineering Specialist",
+      "org": "Google (Cloud & DeepMind, US team)",
+      "dates": "Jun 2024 – Jun 2025",
+      "start": "2024-06",
       "end": "2025-06",
       "points": [
-        "Member of the global Applied AI Engineering team (Blackbelt), on strategic projects across Europe, the Middle East, Africa and Asia-Pacific.",
-        "Worked with customers and local Google teams in Japan, France, Qatar, the UAE, India, Germany and China, and daily with the Applied AI Engineering leadership in the US.",
-        "Mainly AI infrastructure mega-projects; also a code contributor to a neural-network library with the DeepMind team.",
+        "Member of the global Applied AI Engineering (Blackbelt) team, delivering strategic projects across EMEA and APAC in daily collaboration with US engineering leadership.",
+        "Worked on AI infrastructure projects with customers and local Google teams in Japan, France, Qatar, UAE, India and Germany.",
+        "Contributed code to a neural-network library through a Google DeepMind project.",
         "Spoke twice on agentic AI at LEAP 2025 in Riyadh."
       ],
       "org_url": "https://about.google/"
+    },
+    {
+      "title": "Head of Artificial Intelligence",
+      "org": "Fathom (Aramco-backed startup)",
+      "points": [
+        "Led a 20-member AI team within an Aramco-backed (Wa’ed Ventures) startup, advancing applied AI engineering and product development for industrial and oil-and-gas use cases."
+      ],
+      "dates": "Jul 2019 – Oct 2023",
+      "start": "2019-07",
+      "end": "2023-10"
+    },
+    {
+      "title": "Artificial Intelligence Engineer",
+      "org": "Elm Company",
+      "points": [
+        "Led a one-year project developing a complex applied AI solution."
+      ],
+      "dates": "Jun 2019 – Jun 2020",
+      "start": "2019-06",
+      "end": "2020-06"
+    },
+    {
+      "title": "Artificial Intelligence Advisor",
+      "org": "Saudi Electronic University",
+      "dates": "Jun 2015 – Aug 2024",
+      "start": "2015-06",
+      "end": "2024-08",
+      "points": [
+        "Led the design, development and deployment of major AI projects.",
+        "Developed Masalam, a Saudi Arabic-dialect conversational robot prototype, featured internationally by Reuters and BBC Arabic in 2018."
+      ],
+      "org_url": "https://seu.edu.sa/",
+      "references": [
+        {
+          "name": "BBC Arabic (2018)",
+          "url": "https://www.bbc.com/arabic/tv-and-radio-44768413"
+        },
+        {
+          "name": "Reuters video, published by The Washington Post (2018)",
+          "url": "https://www.washingtonpost.com/video/world/saudi-researcher-creates-worlds-first-arabic-speaking-robot/2018/05/30/d7fb0d8e-63f7-11e8-81ca-bb14593acaa6_video.html"
+        }
+      ]
     },
     {
       "title": "Artificial Intelligence Advisor",
@@ -68,63 +115,64 @@
       "start": "2022-08",
       "end": "2024-07",
       "points": [
-        "Advisor for AI startups: strategy, technical guidance and scaling."
-      ]
-    },
-    {
-      "title": "Head of Artificial Intelligence",
-      "org": "Fathom.io",
-      "points": [
-        "Led a 20-member AI team in a 70-person startup backed by Aramco (Wa'ed Ventures)."
+        "Advised AI startups on strategy, development, deployment and scaling."
       ]
     },
     {
       "title": "Artificial Intelligence Advisor",
       "org": "Council of Health Insurance",
       "points": [
-        "Advisor to the Director of AI."
-      ]
+        "Advised the Director of AI on strategy and technical initiatives."
+      ],
+      "dates": "Apr – Jul 2023",
+      "start": "2023-04",
+      "end": "2023-07"
     },
     {
       "title": "Artificial Intelligence Advisor",
       "org": "Saudi Data and AI Authority (SDAIA)",
       "points": [
-        "Advisor to the General Manager of Studies."
-      ]
-    },
-    {
-      "title": "Deep Learning Engineer",
-      "org": "Elm Company",
-      "points": [
-        "Led a one-year project building a complex AI solution."
-      ]
+        "Advised the General Manager of Studies on AI projects."
+      ],
+      "dates": "Oct – Dec 2022",
+      "start": "2022-10",
+      "end": "2022-12"
     },
     {
       "title": "Software Engineer",
-      "org": "Harf Information Technology",
+      "org": "Harf Information Technology (Remote)",
       "points": [
-        "Built and maintained software, remotely."
-      ]
+        "Developed and maintained full-stack software solutions."
+      ],
+      "dates": "May 2011 – Jun 2015",
+      "start": "2011-05",
+      "end": "2015-06"
     }
   ],
   "open_source": [
     {
-      "name": "Keras 3",
+      "name": "Keras / Keras Core",
       "url": "https://github.com/keras-team/keras",
-      "proof": "https://github.com/keras-team/keras/graphs/contributors",
-      "note": "top-21 contributor, 5,000+ lines of code (multi-framework: PyTorch, TensorFlow, JAX)"
+      "proof": "https://github.com/keras-team/keras/pulls?q=is%3Apr+is%3Amerged+author%3AFaisal-Alsrheed",
+      "note": "Merged contributions"
     },
     {
       "name": "Google Generative AI Python SDK",
       "url": "https://github.com/google-gemini/generative-ai-python",
-      "proof": "https://github.com/google-gemini/generative-ai-python/graphs/contributors",
-      "note": "top-9 contributor"
+      "proof": "https://github.com/google-gemini/generative-ai-python/pulls?q=is%3Apr+is%3Amerged+author%3AFaisal-Alsrheed",
+      "note": "Merged contributions"
+    },
+    {
+      "name": "NVIDIA NeMo AutoModel",
+      "url": "https://github.com/NVIDIA-NeMo/Automodel",
+      "proof": "https://github.com/NVIDIA-NeMo/Automodel/pulls?q=is%3Apr+is%3Amerged+author%3AFaisal-Alsrheed",
+      "note": "Merged contributions"
     }
   ],
   "kaggle": {
     "profile": "https://www.kaggle.com/faisalalsrheed",
-    "competitions": "150+",
-    "rank": "top 300 worldwide (of ~19 million Kaggle accounts)",
+    "competitions": "151",
+    "rank": "historically ranked in the global top 300",
     "rank_url": "https://www.kaggle.com/rankings?group=competitions"
   },
   "talks": [
@@ -138,31 +186,41 @@
     }
   ],
   "education": {
-    "note": "All higher education in the United Kingdom (10 years).",
+    "note": "UK-educated in England; primary education in Hail, Saudi Arabia.",
     "degrees": [
-      "PhD in Artificial Intelligence (multi-agent AI systems)",
-      "MSc in Advanced Computing and Management",
-      "BSc in Computer Systems Administration"
+      "PhD in Artificial Intelligence (multi-agent systems) — Liverpool John Moores University, UK, 2010–2014",
+      "MSc in Advanced Computing and Management — University of Leeds, UK, 2007–2009",
+      "BSc in Computer Systems — University of Bradford, UK, 2005–2007"
     ],
     "alumni": [
       {
         "name": "Liverpool John Moores University",
-        "sameAs": "https://en.wikipedia.org/wiki/Liverpool_John_Moores_University"
+        "url": "https://www.ljmu.ac.uk/"
+      },
+      {
+        "name": "University of Leeds",
+        "url": "https://www.leeds.ac.uk/"
+      },
+      {
+        "name": "University of Bradford",
+        "url": "https://www.bradford.ac.uk/"
       }
     ],
-    "courses": "223 online courses completed (list on LinkedIn)"
+    "courses": "223 online courses completed (list on LinkedIn)."
   },
   "knows_about": [
+    "Applied AI engineering",
     "Agentic AI",
     "Multi-agent systems",
     "Large language models",
-    "Mixture-of-Experts",
+    "Mixture-of-experts",
     "LLM pre-training and post-training",
     "Synthetic data",
     "Generative AI",
     "Deep learning",
     "Keras",
-    "HPC and Kubernetes for AI",
+    "Kubernetes and Slurm",
+    "Distributed AI training",
     "AI strategy"
   ],
   "links": [
@@ -183,5 +241,35 @@
     "The X/Twitter account @FaisalAlsrheed was deactivated in August 2024."
   ],
   "first_name": "Faisal",
-  "last_name": "Alsrheed"
+  "last_name": "Alsrheed",
+  "updated_datetime": "2026-12-23T11:05:39+03:00",
+  "publications": [
+    {
+      "title": "Intelligent Agents for Automated Cloud Computing Negotiation",
+      "venue": "IEEE ICMCS, 2014",
+      "url": "https://researchonline.ljmu.ac.uk/id/eprint/330/"
+    },
+    {
+      "title": "Automated Service Level Agreement Negotiation for Cloud Robotics",
+      "venue": "7th Saudi Students Scientific Conference, University of Edinburgh, 2014 (listed in doctoral thesis)",
+      "url": "https://researchonline.ljmu.ac.uk/id/eprint/4339/"
+    },
+    {
+      "title": "Rubinstein’s Alternating Offers Protocol for Automated Cloud Computing Negotiation",
+      "venue": "PGNet 2013, Liverpool (listed in doctoral thesis)",
+      "url": "https://researchonline.ljmu.ac.uk/id/eprint/4339/"
+    },
+    {
+      "title": "Contribution to Agents-Based Negotiation and Monitoring of Cloud Computing Service Level Agreement",
+      "venue": "PhD thesis, Liverpool John Moores University, 2014",
+      "url": "https://researchonline.ljmu.ac.uk/id/eprint/4339/"
+    }
+  ],
+  "open_source_summary": "Open-source contributor to multiple AI projects across Google, NVIDIA and Keras, with 50 merged pull requests as of December 2026.",
+  "technical_stack": [
+    "Kubernetes and Slurm",
+    "NVIDIA NeMo (RL, Data Designer, Curator, Evaluator) and Megatron-Core",
+    "Distributed PyTorch (DDP/NCCL), vLLM, mixture-of-experts (MoE)",
+    "LLM pre-training, post-training and reinforcement learning"
+  ]
 }
