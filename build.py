@@ -11,6 +11,9 @@ It also writes index.md (the Markdown version of the page) and robots.txt,
 and checks every output against the specification it follows (see
 check_outputs) on each run, so CI fails on a file that drifts from them.
 """
+import datetime as _dt
+import re
+import xml.etree.ElementTree as ET
 import html
 import json
 import sys
@@ -18,6 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 MARKDOWN_PAGE = "index.md"  # llmstxt.org: the Markdown version of "/" is /index.md or /index.html.md
+SITEMAP_PATHS = ["", MARKDOWN_PAGE, "llms.txt", "llms-full.txt"]  # every URL of sitemap.xml, after the site URL
 
 # Crawlers named in robots.txt. Every token is copied from the vendor's own
 # crawler documentation (the URL beside it); none comes from a third-party list.
@@ -343,18 +347,24 @@ def render_robots(p):
     return "\n".join(L)
 
 
+def _llms_lines(text):
+    return text.lstrip("\ufeff").split("\n")  # the format allows a byte-order mark
+
+
 def check_llms_txt(text):
-    """Problems in an llms.txt file against the llmstxt.org format, as a list."""
-    import re
-    lines = text.split("\n")
+    """Problems in an llms.txt file against the llmstxt.org format (v2.1) itself.
+
+    The format requires only the H1. It reserves H1 and H2: there is one H1,
+    and an H2 opens a "file list" section whose list items are links,
+    `- [name](url): notes`, with no subheadings. A summary and H2 sections are
+    optional in the format; this site's wish to have them is check_llms_policy.
+    """
+    lines = _llms_lines(text)
     bad = []
     if not lines[0].startswith("# "):
         bad.append("line 1 must be the H1")
-    body = [x for x in lines[1:] if x.strip()]
-    if not body or not body[0].startswith("> "):
-        bad.append("a blockquote summary must follow the H1")
     section = None
-    item = re.compile(r"^- \[[^\]]+\]\([^)\s]+\)(: .+)?$")
+    item = re.compile(r"^[-*+] \[[^\]]+\]\([^)\s]+\)(: .+)?$")
     for n, x in enumerate(lines[1:], 2):
         if x.startswith("# "):
             bad.append(f"line {n}: a second H1")
@@ -362,20 +372,106 @@ def check_llms_txt(text):
             section = x
         elif section and x.startswith("#"):
             bad.append(f"line {n}: a subheading inside the file-list section {section!r}")
-        elif section and x.startswith("- ") and not item.match(x):
+        elif section and re.match(r"[-*+] ", x) and not item.match(x):
             bad.append(f"line {n}: not a `- [name](url): notes` item in {section!r}")
-        elif section and x.startswith(">"):
-            bad.append(f"line {n}: a blockquote inside {section!r}")
-    if section is None:
-        bad.append("no H2 file-list section")
+    return bad
+
+
+def check_llms_policy(text):
+    """This site's own rules for llms.txt, beyond the format: a blockquote
+    summary right after the H1, and at least one H2 link section."""
+    lines = _llms_lines(text)
+    bad = []
+    body = [x for x in lines[1:] if x.strip()]
+    if not body or not body[0].startswith("> "):
+        bad.append("site rule: a blockquote summary must follow the H1")
+    if not any(x.startswith("## ") for x in lines):
+        bad.append("site rule: at least one H2 link section")
+    return bad
+
+
+def check_local_links(text, site, out, root=ROOT):
+    """Problems with Markdown links that point into this site: each must be a
+    file the build writes or a checked-in file that exists (styles.css, ...)."""
+    bad = []
+    for target in re.findall(r"\]\(" + re.escape(site) + r"([^)\s]*)\)", text):
+        path = re.split(r"[?#]", target)[0]
+        if not path or path in out:
+            continue
+        if ".." in path.split("/"):
+            bad.append(f"links to {path}: '..' is not allowed")
+        elif not (root / path).is_file():
+            bad.append(f"links to {path}, which is neither written by the build nor a file in the repository")
+    return bad
+
+
+def check_robots(text, p):
+    """Problems in robots.txt (RFC 9309) and against the CRAWLERS table."""
+    bad = []
+    lines = text.split("\n")
+    agents = [x.split(":", 1)[1].strip() for x in lines if x.lower().startswith("user-agent:")]
+    for a in agents:
+        if a != "*" and not re.fullmatch(r"[A-Za-z_-]+", a):
+            bad.append(f"{a!r} is not a valid product token")
+    if len({a.lower() for a in agents}) != len(agents):
+        bad.append("a user-agent is listed twice")
+    # The names must be exactly "*" plus the documented crawlers, so a name that
+    # no vendor documents cannot slip in and none of the table can drop out.
+    want = ["*"] + [t for _, _, tokens in CRAWLERS for t in tokens]
+    for a in agents:
+        if a.lower() not in {w.lower() for w in want}:
+            bad.append(f"user-agent {a!r} is not in the CRAWLERS table")
+    for w in want:
+        if w.lower() not in {a.lower() for a in agents}:
+            bad.append(f"user-agent {w!r} is missing")
+    if any(x.strip().lower().startswith("disallow") for x in lines):
+        bad.append("nothing may be disallowed (found a disallow line)")
+    if f'Sitemap: {p["url"]}sitemap.xml' not in lines:
+        bad.append("the Sitemap record is missing")
+    return bad
+
+
+def _w3c_date(s):
+    """True for a real W3C date: YYYY-MM-DD, or a date and time with a time zone."""
+    try:
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", s or ""):
+            _dt.date.fromisoformat(s)
+            return True
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})", s or ""):
+            return False
+        return _dt.datetime.fromisoformat(s.replace("Z", "+00:00")).utcoffset() is not None
+    except ValueError:
+        return False
+
+
+def check_sitemap(text, p):
+    """Problems in sitemap.xml (sitemaps.org): a namespaced <urlset> root,
+    exactly the URLs of SITEMAP_PATHS, and a real W3C date in every <lastmod>."""
+    ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+    try:
+        root = ET.fromstring(text.encode("utf-8"))
+    except ET.ParseError as e:
+        return [f"not well-formed XML ({e})"]
+    if root.tag != ns + "urlset":
+        return [f"the root must be <urlset> in the sitemaps.org namespace, not {root.tag!r}"]
+    bad = []
+    want = [p["url"] + u for u in SITEMAP_PATHS]
+    locs = []
+    for url in root.findall(ns + "url"):
+        loc, mod = url.findtext(ns + "loc"), url.findtext(ns + "lastmod")
+        locs.append(loc)
+        if not _w3c_date(mod):
+            bad.append(f"lastmod {mod!r} of {loc} is not a real W3C date")
+    bad += [f"{x} is not an expected URL" for x in locs if x not in want]
+    bad += [f"{x} is missing" for x in want if x not in locs]
+    if len(set(locs)) != len(locs):
+        bad.append("a URL is listed twice")
     return bad
 
 
 def check_outputs(p, out):
     """Problems in the generated files against the specifications they follow."""
-    import re
-    import xml.etree.ElementTree as ET
-    bad = [f"llms.txt: {x}" for x in check_llms_txt(out["llms.txt"])]
+    bad = [f"llms.txt: {x}" for x in check_llms_txt(out["llms.txt"]) + check_llms_policy(out["llms.txt"])]
     page = out["index.html"]
     # JSON-LD: must parse, and be a ProfilePage whose mainEntity is the Person
     # (Google's ProfilePage guidelines: mainEntity required, with a name).
@@ -398,33 +494,12 @@ def check_outputs(p, out):
             bad.append(f"index.html: missing {need}")
     if not out[MARKDOWN_PAGE].startswith(f'# {p["name"]}\n'):
         bad.append(f"{MARKDOWN_PAGE}: must start with the H1")
-    # Every link of an llms.txt file list that points into this site must be a file we write.
-    for path in re.findall(r"\]\(" + re.escape(p["url"]) + r"([^)\s]*)\)", out["llms.txt"]):
-        if path and path not in out:
-            bad.append(f"llms.txt: links to {path}, which the build does not write")
-    # robots.txt (RFC 9309): tokens are letters, "_" and "-" only; nothing is disallowed.
-    robots = out["robots.txt"].split("\n")
-    agents = [x.split(":", 1)[1].strip() for x in robots if x.lower().startswith("user-agent:")]
-    for a in agents:
-        if a != "*" and not re.fullmatch(r"[A-Za-z_-]+", a):
-            bad.append(f"robots.txt: {a!r} is not a valid product token")
-    if len({a.lower() for a in agents}) != len(agents):
-        bad.append("robots.txt: a user-agent is listed twice")
-    if any(x.lower().startswith("disallow") for x in robots):
-        bad.append("robots.txt: nothing may be disallowed")
-    if f'Sitemap: {p["url"]}sitemap.xml' not in robots:
-        bad.append("robots.txt: the Sitemap record is missing")
-    # sitemap.xml (sitemaps.org): well-formed, absolute <loc>, W3C date <lastmod>.
-    ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
-    root = ET.fromstring(out["sitemap.xml"].encode("utf-8"))
-    for url in root.findall(ns + "url"):
-        loc, mod = url.findtext(ns + "loc"), url.findtext(ns + "lastmod")
-        if not loc.startswith(p["url"]):
-            bad.append(f"sitemap.xml: {loc} is outside the site")
-        elif loc[len(p["url"]):] and loc[len(p["url"]):] not in out:
-            bad.append(f"sitemap.xml: {loc} is not a file the build writes")
-        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?(Z|[+-]\d{2}:\d{2}))?", mod or ""):
-            bad.append(f"sitemap.xml: lastmod {mod!r} is not a W3C date")
+    bad += [f"llms.txt: {x}" for x in check_local_links(out["llms.txt"], p["url"], out)]
+    bad += [f"robots.txt: {x}" for x in check_robots(out["robots.txt"], p)]
+    bad += [f"sitemap.xml: {x}" for x in check_sitemap(out["sitemap.xml"], p)]
+    for u in SITEMAP_PATHS:
+        if u and u not in out:
+            bad.append(f"sitemap.xml: lists {u}, which the build does not write")
     # GitHub Pages runs Jekyll unless .nojekyll exists, and Jekyll would turn
     # index.md into a second index.html instead of serving it as Markdown.
     if not (ROOT / ".nojekyll").exists():
@@ -433,7 +508,7 @@ def check_outputs(p, out):
 
 
 def render_sitemap(p):
-    urls = ["", MARKDOWN_PAGE, "llms.txt", "llms-full.txt"]
+    urls = SITEMAP_PATHS
     items = "".join(
         f'  <url>\n    <loc>{p["url"]}{u}</loc>\n    <lastmod>{p["updated"]}</lastmod>\n    <changefreq>monthly</changefreq>\n  </url>\n'
         for u in urls
@@ -464,6 +539,10 @@ def main():
             print("Out of date (run python3 build.py):", ", ".join(stale))
             sys.exit(1)
         print("All generated files are up to date.")
+        tests = ROOT / "tests" / "test_build.py"
+        if tests.exists():  # the fixtures for the checks above run with every --check, so CI runs them
+            import subprocess
+            sys.exit(subprocess.run([sys.executable, str(tests)]).returncode)
         return
     for n, t in out.items():
         with open(ROOT / n, "w", encoding="utf-8", newline="\n") as fh:

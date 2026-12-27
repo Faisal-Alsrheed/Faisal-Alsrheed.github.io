@@ -11,7 +11,7 @@ Personal website: https://faisal-alsrheed.github.io/
 `build.py` writes `index.html`, `llms.txt`, `llms-full.txt` and `sitemap.xml`, so the page,
 the AI summary files and the structured data (schema.org `ProfilePage` + `Person`) always agree.
 It also writes `index.md` and `robots.txt`. Do not edit any of these files by hand.
-CI runs `python3 build.py --check`.
+CI runs `python3 build.py --check`, which also runs the fixtures in `tests/test_build.py`.
 
 ## How AI assistants and crawlers read the site
 
