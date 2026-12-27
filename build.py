@@ -290,9 +290,13 @@ def render_llms_txt(p):
     u = p["url"]
     L = [f'# {p["name"]}', "", f'> {p["summary"]}', ""]
     L += [f'Last updated: {p["updated"]}. Website: {u}', ""]
+    cur = p["experience"][0]
+    role = f'{cur["title"]} at {cur["org"]}'
     L += [f'- **Name:** {p["name"]} ({p["name_ar"]})',
-          f'- **Current role:** {p["headline"]}',
-          f'- **Based in:** {p["location"]} (from {p["home_town"]})',
+          f'- **Current role:** {role}']
+    if p["headline"] != role:  # a headline that is not simply the current role gets its own line
+        L += [f'- **Professional headline:** {p["headline"]}']
+    L += [f'- **Based in:** {p["location"]} (from {p["home_town"]})',
           f'- **Known for:** {", ".join(p["knows_about"])}', ""]
     L += ["### Experience", ""]
     for e in p["experience"]:
