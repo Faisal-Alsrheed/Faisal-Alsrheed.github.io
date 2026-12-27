@@ -6,6 +6,10 @@ then run `python3 build.py` and commit. It writes index.html, llms.txt,
 llms-full.txt and sitemap.xml, so the page, the AI summary files and the
 structured data never disagree. `python3 build.py --check` fails if the
 committed files are out of date (used by CI).
+
+It also writes index.md (the Markdown version of the page) and robots.txt,
+and checks every output against the specification it follows (see
+check_outputs) on each run, so CI fails on a file that drifts from them.
 """
 import html
 import json
@@ -13,6 +17,35 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+MARKDOWN_PAGE = "index.md"  # llmstxt.org: the Markdown version of "/" is /index.md or /index.html.md
+
+# Crawlers named in robots.txt. Every token is copied from the vendor's own
+# crawler documentation (the URL beside it); none comes from a third-party list.
+# All are allowed: the owner wants AI assistants and search engines to read the site.
+CRAWLERS = [
+    ("OpenAI", "https://platform.openai.com/docs/bots",
+     ["GPTBot", "OAI-SearchBot", "ChatGPT-User"]),
+    ("Anthropic", "https://support.claude.com/en/articles/8896518",
+     ["ClaudeBot", "Claude-SearchBot", "Claude-User"]),
+    ("Google", "https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers",
+     ["Googlebot", "Google-Extended"]),
+    ("Microsoft Bing", "https://www.bing.com/webmasters/help/which-crawlers-does-bing-use-8c184ec0",
+     ["bingbot"]),
+    ("Apple", "https://support.apple.com/en-us/119829",
+     ["Applebot", "Applebot-Extended"]),
+    ("Perplexity", "https://docs.perplexity.ai/guides/bots",
+     ["PerplexityBot", "Perplexity-User"]),
+    ("Meta", "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers",
+     ["meta-externalagent", "meta-webindexer", "meta-externalfetcher"]),
+    ("Amazon", "https://developer.amazon.com/amazonbot",
+     ["Amazonbot", "Amzn-User"]),
+    ("Mistral", "https://docs.mistral.ai/robots",
+     ["MistralAI-User", "MistralAI-Index", "MistralAI-Training"]),
+    ("DuckDuckGo", "https://duckduckgo.com/duckduckgo-help-pages/results/duckassistbot",
+     ["DuckAssistBot"]),
+    ("Common Crawl", "https://commoncrawl.org/ccbot",
+     ["CCBot"]),
+]
 SHOWN_POINTS = 4  # points per role shown before "more"
 
 
@@ -124,7 +157,8 @@ def render_html(p):
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#05070d">
   <link rel="canonical" href="{esc(p["url"])}">
-  <link rel="alternate" type="text/plain" title="llms.txt" href="{esc(p["url"])}llms.txt">
+  <link rel="alternate" type="text/markdown" title="Markdown version of this page" href="{esc(p["url"])}{MARKDOWN_PAGE}">
+  <link rel="describedby" title="llms.txt" href="{esc(p["url"])}llms.txt">
   <meta property="og:type" content="profile">
   <meta property="og:title" content="{esc(title)}">
   <meta property="og:description" content="{esc(desc)}">
@@ -209,7 +243,7 @@ def render_html(p):
       <p class="muted">{esc(" ".join(p["notes"]))}</p>
     </section>
   </main>
-  <footer><span>Last updated <time datetime="{p["updated"]}">{p["updated"]}</time></span> · <a href="llms.txt">llms.txt</a> · <a href="llms-full.txt">llms-full.txt</a></footer>
+  <footer><span>Last updated <time datetime="{p["updated"]}">{p["updated"]}</time></span> · <a href="llms.txt">llms.txt</a> · <a href="llms-full.txt">llms-full.txt</a> · <a href="{MARKDOWN_PAGE}">Markdown</a></footer>
   <script src="fx.js" defer></script>
 </body>
 </html>
@@ -245,8 +279,157 @@ def render_llms(p, full=False):
     return "\n".join(L)
 
 
+def render_llms_txt(p):
+    """llms.txt in the llmstxt.org format (v2.1, November 2026), in its order:
+    one H1, a blockquote summary, details as paragraphs, lists and H3
+    subheadings, then H2 sections that hold only "file lists" of links,
+    `- [name](url): notes`. H1 and H2 are reserved by the format, so plain
+    facts (experience, education, notes) sit under H3 in the top section.
+    Sections for keys profile.json does not have are left out.
+    """
+    u = p["url"]
+    L = [f'# {p["name"]}', "", f'> {p["summary"]}', ""]
+    L += [f'Last updated: {p["updated"]}. Website: {u}', ""]
+    L += [f'- **Name:** {p["name"]} ({p["name_ar"]})',
+          f'- **Current role:** {p["headline"]}',
+          f'- **Based in:** {p["location"]} (from {p["home_town"]})',
+          f'- **Known for:** {", ".join(p["knows_about"])}', ""]
+    L += ["### Experience", ""]
+    for e in p["experience"]:
+        d = f' ({e["dates"]})' if e.get("dates") else ""
+        L.append(f'- **{e["title"]}**, {e["org"]}{d}: {e["points"][0]}')
+    ed = p["education"]
+    L += ["", "### Education", "", f'- {ed["note"]}'] + [f"- {d}" for d in ed["degrees"]] + [f'- {ed["courses"]}', ""]
+    if p.get("technical_stack"):
+        L += ["### Technical stack", ""] + [f"- {x}" for x in p["technical_stack"]] + [""]
+    L += ["### Notes", ""] + [f"- {n}" for n in p["notes"]] + [""]
+    L += ["## Full profile", "",
+          f'- [Full profile in Markdown]({u}{MARKDOWN_PAGE}): the Markdown version of the home page, with every role in full',
+          f'- [Full profile as plain text]({u}llms-full.txt): the same content, served as text/plain', ""]
+    if p.get("publications"):
+        L += ["## Publications", ""] + [f'- [{x["title"]}]({x["url"]}): {x["venue"]}' for x in p["publications"]] + [""]
+    L += ["## Open source", ""] + [f'- [{o["name"]}]({o["url"]}): {o["note"]} ([contributors]({o["proof"]}))' for o in p["open_source"]] + [""]
+    k = p["kaggle"]
+    L += ["## Kaggle", "", f'- [{k["competitions"]} competitions]({k["profile"]}): [{k["rank"]}]({k["rank_url"]})', ""]
+    L += ["## Talks", ""] + [f'- [{t["name"]}]({t["url"]})' for t in p["talks"]] + [""]
+    L += ["## Links", ""] + [f'- [{l["name"]}]({l["url"]})' for l in p["links"]] + [""]
+    return "\n".join(L)
+
+
+def render_markdown_page(p):
+    """index.md: the Markdown version of the home page (llmstxt.org). The same
+    content as llms-full.txt under the page's own H1, served as text/markdown."""
+    body = render_llms(p, full=True).split("\n")
+    return "\n".join([f'# {p["name"]}'] + body[1:])
+
+
+def render_robots(p):
+    """robots.txt (RFC 9309): one group for everyone, then one group per vendor
+    naming its documented crawlers, all allowed, then the Sitemap record."""
+    L = [f'# robots.txt for {p["url"]}',
+         "# Search engines, AI crawlers and AI assistants are all welcome.",
+         f'# Summary for language models: {p["url"]}llms.txt',
+         "",
+         "User-agent: *",
+         "Allow: /",
+         ""]
+    for vendor, source, tokens in CRAWLERS:
+        L += [f"# {vendor}: {source}"] + [f"User-agent: {t}" for t in tokens] + ["Allow: /", ""]
+    L += [f'Sitemap: {p["url"]}sitemap.xml', ""]
+    return "\n".join(L)
+
+
+def check_llms_txt(text):
+    """Problems in an llms.txt file against the llmstxt.org format, as a list."""
+    import re
+    lines = text.split("\n")
+    bad = []
+    if not lines[0].startswith("# "):
+        bad.append("line 1 must be the H1")
+    body = [x for x in lines[1:] if x.strip()]
+    if not body or not body[0].startswith("> "):
+        bad.append("a blockquote summary must follow the H1")
+    section = None
+    item = re.compile(r"^- \[[^\]]+\]\([^)\s]+\)(: .+)?$")
+    for n, x in enumerate(lines[1:], 2):
+        if x.startswith("# "):
+            bad.append(f"line {n}: a second H1")
+        elif x.startswith("## "):
+            section = x
+        elif section and x.startswith("#"):
+            bad.append(f"line {n}: a subheading inside the file-list section {section!r}")
+        elif section and x.startswith("- ") and not item.match(x):
+            bad.append(f"line {n}: not a `- [name](url): notes` item in {section!r}")
+        elif section and x.startswith(">"):
+            bad.append(f"line {n}: a blockquote inside {section!r}")
+    if section is None:
+        bad.append("no H2 file-list section")
+    return bad
+
+
+def check_outputs(p, out):
+    """Problems in the generated files against the specifications they follow."""
+    import re
+    import xml.etree.ElementTree as ET
+    bad = [f"llms.txt: {x}" for x in check_llms_txt(out["llms.txt"])]
+    page = out["index.html"]
+    # JSON-LD: must parse, and be a ProfilePage whose mainEntity is the Person
+    # (Google's ProfilePage guidelines: mainEntity required, with a name).
+    blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)
+    if len(blocks) != 1:
+        bad.append("index.html: expected exactly one JSON-LD block")
+    else:
+        try:
+            d = json.loads(blocks[0])
+            if d.get("@type") != "ProfilePage" or d.get("mainEntity", {}).get("@type") != "Person":
+                bad.append("index.html: JSON-LD must be a ProfilePage with a Person mainEntity")
+            if d.get("mainEntity", {}).get("name") != p["name"]:
+                bad.append("index.html: JSON-LD Person name differs from profile.json")
+        except ValueError as e:
+            bad.append(f"index.html: JSON-LD does not parse ({e})")
+    for need in (f'<link rel="alternate" type="text/markdown" title="Markdown version of this page" href="{p["url"]}{MARKDOWN_PAGE}">',
+                 f'<link rel="describedby" title="llms.txt" href="{p["url"]}llms.txt">',
+                 f'<link rel="canonical" href="{p["url"]}">'):
+        if need not in page:
+            bad.append(f"index.html: missing {need}")
+    if not out[MARKDOWN_PAGE].startswith(f'# {p["name"]}\n'):
+        bad.append(f"{MARKDOWN_PAGE}: must start with the H1")
+    # Every link of an llms.txt file list that points into this site must be a file we write.
+    for path in re.findall(r"\]\(" + re.escape(p["url"]) + r"([^)\s]*)\)", out["llms.txt"]):
+        if path and path not in out:
+            bad.append(f"llms.txt: links to {path}, which the build does not write")
+    # robots.txt (RFC 9309): tokens are letters, "_" and "-" only; nothing is disallowed.
+    robots = out["robots.txt"].split("\n")
+    agents = [x.split(":", 1)[1].strip() for x in robots if x.lower().startswith("user-agent:")]
+    for a in agents:
+        if a != "*" and not re.fullmatch(r"[A-Za-z_-]+", a):
+            bad.append(f"robots.txt: {a!r} is not a valid product token")
+    if len({a.lower() for a in agents}) != len(agents):
+        bad.append("robots.txt: a user-agent is listed twice")
+    if any(x.lower().startswith("disallow") for x in robots):
+        bad.append("robots.txt: nothing may be disallowed")
+    if f'Sitemap: {p["url"]}sitemap.xml' not in robots:
+        bad.append("robots.txt: the Sitemap record is missing")
+    # sitemap.xml (sitemaps.org): well-formed, absolute <loc>, W3C date <lastmod>.
+    ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+    root = ET.fromstring(out["sitemap.xml"].encode("utf-8"))
+    for url in root.findall(ns + "url"):
+        loc, mod = url.findtext(ns + "loc"), url.findtext(ns + "lastmod")
+        if not loc.startswith(p["url"]):
+            bad.append(f"sitemap.xml: {loc} is outside the site")
+        elif loc[len(p["url"]):] and loc[len(p["url"]):] not in out:
+            bad.append(f"sitemap.xml: {loc} is not a file the build writes")
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?(Z|[+-]\d{2}:\d{2}))?", mod or ""):
+            bad.append(f"sitemap.xml: lastmod {mod!r} is not a W3C date")
+    # GitHub Pages runs Jekyll unless .nojekyll exists, and Jekyll would turn
+    # index.md into a second index.html instead of serving it as Markdown.
+    if not (ROOT / ".nojekyll").exists():
+        bad.append(f".nojekyll is missing: GitHub Pages would not serve {MARKDOWN_PAGE} as Markdown")
+    return bad
+
+
 def render_sitemap(p):
-    urls = ["", "llms.txt", "llms-full.txt"]
+    urls = ["", MARKDOWN_PAGE, "llms.txt", "llms-full.txt"]
     items = "".join(
         f'  <url>\n    <loc>{p["url"]}{u}</loc>\n    <lastmod>{p["updated"]}</lastmod>\n    <changefreq>monthly</changefreq>\n  </url>\n'
         for u in urls
@@ -258,10 +441,18 @@ def main():
     p = json.loads((ROOT / "profile.json").read_text(encoding="utf-8"))
     out = {
         "index.html": render_html(p),
-        "llms.txt": render_llms(p),
+        "llms.txt": render_llms_txt(p),
         "llms-full.txt": render_llms(p, full=True),
         "sitemap.xml": render_sitemap(p),
+        MARKDOWN_PAGE: render_markdown_page(p),
+        "robots.txt": render_robots(p),
     }
+    problems = check_outputs(p, out)
+    if problems:
+        print("The generated files break a specification:")
+        for x in problems:
+            print("  -", x)
+        sys.exit(1)
     if "--check" in sys.argv:
         stale = [n for n, t in out.items()
                  if not (ROOT / n).exists() or (ROOT / n).read_text(encoding="utf-8") != t]
