@@ -160,10 +160,12 @@ r = build.render_llms_txt(q)
 case("render: empty venue leaves no colon", both(r), None)
 case("render: empty venue line", [] if "- [Preprint](https://arxiv.org/abs/2601.00001)\n" in r else ["colon left"], None)
 case("render: venue kept", [] if "- [Paper](https://arxiv.org/abs/2601.00002): Venue 2026\n" in r else ["venue lost"], None)
-q = prof(); q["open_source"][0]["proof"] = "https://github.com/keras-team/keras/pulls?q=is%3Apr+is%3Amerged"
+q = prof(open_source=[  # made-up entries, so the case does not depend on today's profile.json
+    {"name": "A", "url": "https://github.com/x/a", "note": "n", "proof": "https://github.com/x/a/pulls?q=is%3Apr+is%3Amerged"},
+    {"name": "B", "url": "https://github.com/x/b", "note": "n", "proof": "https://github.com/x/b/graphs/contributors"}])
 r = build.render_llms_txt(q)
-case("render: a pull-request list is not called contributors", [] if "([proof](https://github.com/keras-team/keras/pulls?" in r else ["mislabelled"], None)
-case("render: a contributors graph keeps its label", [] if "([contributors](https://github.com/google-gemini/generative-ai-python/graphs/contributors))" in r else ["label lost"], None)
+case("render: a pull-request list is not called contributors", [] if "([proof](https://github.com/x/a/pulls?" in r else ["mislabelled"], None)
+case("render: a contributors graph keeps its label", [] if "([contributors](https://github.com/x/b/graphs/contributors))" in r else ["label lost"], None)
 case("render: today's llms.txt is unchanged", [] if build.render_llms_txt(P) == (ROOT / "llms.txt").read_text(encoding="utf-8") else ["changed"], None)
 
 # links into the site, second round
