@@ -14,6 +14,8 @@ check_outputs) on each run, so CI fails on a file that drifts from them.
 import datetime as _dt
 import re
 import xml.etree.ElementTree as ET
+from html.parser import HTMLParser
+from urllib.parse import unquote, urljoin
 import html
 import json
 import sys
@@ -283,6 +285,19 @@ def render_llms(p, full=False):
     return "\n".join(L)
 
 
+def md_title(s):
+    """Link text every parser reads alike: the reference llms.txt parser ends a
+    title at the first "]", so square brackets become round ones."""
+    return s.replace("[", "(").replace("]", ")")
+
+
+def md_url(s):
+    """A link destination every parser reads alike: the reference llms.txt
+    parser ends a URL at the first ")", so parentheses and spaces are
+    percent-encoded (the same URL, written differently)."""
+    return s.replace("(", "%28").replace(")", "%29").replace(" ", "%20")
+
+
 def render_llms_txt(p):
     """llms.txt in the llmstxt.org format (v2.1, November 2026), in its order:
     one H1, a blockquote summary, details as paragraphs, lists and H3
@@ -311,16 +326,26 @@ def render_llms_txt(p):
     if p.get("technical_stack"):
         L += ["### Technical stack", ""] + [f"- {x}" for x in p["technical_stack"]] + [""]
     L += ["### Notes", ""] + [f"- {n}" for n in p["notes"]] + [""]
-    L += ["## Full profile", "",
-          f'- [Full profile in Markdown]({u}{MARKDOWN_PAGE}): the Markdown version of the home page, with every role in full',
-          f'- [Full profile as plain text]({u}llms-full.txt): the same content, served as text/plain', ""]
-    if p.get("publications"):
-        L += ["## Publications", ""] + [f'- [{x["title"]}]({x["url"]}): {x["venue"]}' for x in p["publications"]] + [""]
-    L += ["## Open source", ""] + [f'- [{o["name"]}]({o["url"]}): {o["note"]} ([contributors]({o["proof"]}))' for o in p["open_source"]] + [""]
+
+    def link(name, url, notes=""):
+        return f"- [{md_title(name)}]({md_url(url)})" + (f": {notes}" if notes else "")
+
+    def section(title, items):  # a section with no link is left out: the format wants a file list in each
+        return [f"## {title}", ""] + items + [""] if items else []
+
+    def proof(o):  # name the proof link by what it shows
+        label = "contributors" if "/graphs/contributors" in o["proof"] else "proof"
+        return f'{o["note"]} ([{label}]({md_url(o["proof"])}))'
+
+    L += section("Full profile", [
+        link("Full profile in Markdown", u + MARKDOWN_PAGE, "the Markdown version of the home page, with every role in full"),
+        link("Full profile as plain text", u + "llms-full.txt", "the same content, served as text/plain")])
+    L += section("Publications", [link(x["title"], x["url"], x.get("venue", "")) for x in p.get("publications", [])])
+    L += section("Open source", [link(o["name"], o["url"], proof(o)) for o in p["open_source"]])
     k = p["kaggle"]
-    L += ["## Kaggle", "", f'- [{k["competitions"]} competitions]({k["profile"]}): [{k["rank"]}]({k["rank_url"]})', ""]
-    L += ["## Talks", ""] + [f'- [{t["name"]}]({t["url"]})' for t in p["talks"]] + [""]
-    L += ["## Links", ""] + [f'- [{l["name"]}]({l["url"]})' for l in p["links"]] + [""]
+    L += section("Kaggle", [link(f'{k["competitions"]} competitions', k["profile"], f'[{md_title(k["rank"])}]({md_url(k["rank_url"])})')])
+    L += section("Talks", [link(t["name"], t["url"]) for t in p["talks"]])
+    L += section("Links", [link(l["name"], l["url"]) for l in p["links"]])
     return "\n".join(L)
 
 
@@ -351,35 +376,122 @@ def _llms_lines(text):
     return text.lstrip("\ufeff").split("\n")  # the format allows a byte-order mark
 
 
+def _balanced(s, i, open_, close):
+    """s[i] is `open_`; the index just after its matching `close`, or -1.
+    A backslash escapes the next character (CommonMark)."""
+    depth = 0
+    while i < len(s):
+        c = s[i]
+        if c == "\\":
+            i += 1
+        elif c == open_:
+            depth += 1
+        elif c == close:
+            depth -= 1
+            if depth == 0:
+                return i + 1
+        i += 1
+    return -1
+
+
+def md_links(text):
+    """Every inline Markdown link in `text` as (title, destination), read as
+    CommonMark does: brackets in a title and parentheses in a destination may
+    nest when balanced; a destination has no white space."""
+    found, i = [], 0
+    while True:
+        i = text.find("[", i)
+        if i < 0:
+            return found
+        j = _balanced(text, i, "[", "]")
+        if j < 0 or j >= len(text) or text[j] != "(":
+            i += 1
+            continue
+        k = _balanced(text, j, "(", ")")
+        dest = text[j + 1:k - 1] if k > 0 else ""
+        if k < 0 or not dest or re.search(r"\s", dest):
+            i += 1
+            continue
+        found.append((text[i + 1:j - 1], dest))
+        i = j + 1  # go on inside the destination's tail: notes may hold links too
+
+
+def parse_file_item(line):
+    """A file-list item `- [name](url)` or `- [name](url): notes` as
+    (name, url, notes), or None when the line is not one."""
+    m = re.match(r"[-*+] +", line)
+    if not m or line[m.end():m.end() + 1] != "[":
+        return None
+    i = m.end()
+    j = _balanced(line, i, "[", "]")
+    if j < 0 or line[j:j + 1] != "(":
+        return None
+    k = _balanced(line, j, "(", ")")
+    name, url, rest = line[i + 1:j - 1], line[j + 1:k - 1] if k > 0 else "", line[k:] if k > 0 else ""
+    if k < 0 or not name or not url or re.search(r"\s", url):
+        return None
+    if rest == "":
+        return name, url, ""
+    if rest.startswith(":") and rest[1:].strip():
+        return name, url, rest[1:].strip()
+    return None
+
+
+def _llms_lines(text):
+    return text.lstrip("\ufeff").split("\n")  # the format allows a byte-order mark
+
+
 def check_llms_txt(text):
     """Problems in an llms.txt file against the llmstxt.org format (v2.1) itself.
 
     The format requires only the H1. It reserves H1 and H2: there is one H1,
-    and an H2 opens a "file list" section whose list items are links,
-    `- [name](url): notes`, with no subheadings. A summary and H2 sections are
-    optional in the format; this site's wish to have them is check_llms_policy.
+    and an H2 opens a "file list" section: an optional short paragraph, then a
+    list whose items are links, `- [name](url): notes`, with no subheadings.
+    So in a section a list item that is not such a link fails, a numbered item
+    fails, and a section with no linked item fails. A summary and H2 sections
+    are optional in the format; this site's wish to have them is
+    check_llms_policy.
     """
     lines = _llms_lines(text)
     bad = []
     if not lines[0].startswith("# "):
         bad.append("line 1 must be the H1")
-    section = None
-    item = re.compile(r"^[-*+] \[[^\]]+\]\([^)\s]+\)(: .+)?$")
+    section, linked = None, 0
+
+    def close():
+        if section is not None and not linked:
+            bad.append(f"the file-list section {section!r} has no linked item")
+
     for n, x in enumerate(lines[1:], 2):
         if x.startswith("# "):
             bad.append(f"line {n}: a second H1")
         elif x.startswith("## "):
-            section = x
+            close()
+            section, linked = x, 0
         elif section and x.startswith("#"):
             bad.append(f"line {n}: a subheading inside the file-list section {section!r}")
-        elif section and re.match(r"[-*+] ", x) and not item.match(x):
-            bad.append(f"line {n}: not a `- [name](url): notes` item in {section!r}")
+        elif section and re.match(r"\d+[.)] ", x):
+            bad.append(f"line {n}: a numbered item in the file-list section {section!r}")
+        elif section and re.match(r"[-*+] ", x):
+            if parse_file_item(x):
+                linked += 1
+            else:
+                bad.append(f"line {n}: not a `- [name](url): notes` item in {section!r}")
+    close()
     return bad
+
+
+# How the reference parser of the proposal reads a file-list link
+# (AnswerDotAI/llms-txt, miniparse.py): a title ends at the first "]" and a
+# URL at the first ")".
+REFERENCE_LINK = re.compile(r"-\s*\[(?P<title>[^\]]+)\]\((?P<url>[^\)]+)\)")
 
 
 def check_llms_policy(text):
     """This site's own rules for llms.txt, beyond the format: a blockquote
-    summary right after the H1, and at least one H2 link section."""
+    summary right after the H1, at least one H2 link section, and every
+    file-list link written so that the reference parser reads the same name
+    and URL as a CommonMark reader (no "[" "]" in a name, no "(" ")" in a URL)."""
     lines = _llms_lines(text)
     bad = []
     body = [x for x in lines[1:] if x.strip()]
@@ -387,29 +499,104 @@ def check_llms_policy(text):
         bad.append("site rule: a blockquote summary must follow the H1")
     if not any(x.startswith("## ") for x in lines):
         bad.append("site rule: at least one H2 link section")
+    section = False
+    for n, x in enumerate(lines, 1):
+        section = section or x.startswith("## ")
+        item = parse_file_item(x) if section else None
+        if item:
+            m = REFERENCE_LINK.match(x)
+            if not m or (m.group("title"), m.group("url")) != item[:2]:
+                bad.append(f"site rule, line {n}: the reference parser would read a different link; "
+                           "write ( ) for brackets in the name and %28 %29 for parentheses in the URL")
     return bad
 
 
 def check_local_links(text, site, out, root=ROOT):
-    """Problems with Markdown links that point into this site: each must be a
-    file the build writes or a checked-in file that exists (styles.css, ...)."""
+    """Problems with Markdown links that point into this site. Every link,
+    absolute or relative, is resolved as a client would (against a `Base URL:`
+    line when there is one, else against the site), and one that lands on this
+    site must be a file the build writes or a checked-in file inside the
+    repository folder. Query and fragment are ignored; other sites are not checked."""
+    base = site
+    m = re.search(r"^Base URL: *(\S+)\s*$", text, re.M)
+    if m:
+        base = m.group(1) if m.group(1).endswith("/") else m.group(1) + "/"
+    top = Path(root).resolve()
     bad = []
-    for target in re.findall(r"\]\(" + re.escape(site) + r"([^)\s]*)\)", text):
-        path = re.split(r"[?#]", target)[0]
+    for _, dest in md_links(text):
+        raw = re.split(r"[?#]", dest)[0]
+        full = re.split(r"[?#]", urljoin(base, dest))[0]
+        if not full.startswith(site):
+            continue  # another site, or mailto: and the like
+        path = unquote(full[len(site):])
         if not path or path in out:
             continue
-        if ".." in path.split("/"):
-            bad.append(f"links to {path}: '..' is not allowed")
-        elif not (root / path).is_file():
-            bad.append(f"links to {path}, which is neither written by the build nor a file in the repository")
+        if ".." in raw.split("/") or ".." in path.split("/"):
+            bad.append(f"links to {dest}: '..' is not allowed")
+            continue
+        target = (top / path).resolve() if not path.startswith("/") else None
+        if target is None or top not in target.parents:
+            bad.append(f"links to {dest}, which is outside the site folder")
+        elif not target.is_file():
+            bad.append(f"links to {dest}, which is neither written by the build nor a file in the repository")
+    return bad
+
+
+class _HeadLinks(HTMLParser):
+    """The <link> elements that are really in <head>: comments are not elements."""
+
+    def __init__(self):
+        super().__init__()
+        self.in_head, self.links = False, []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "head":
+            self.in_head = True
+        elif tag == "body":
+            self.in_head = False
+        elif tag == "link" and self.in_head:
+            self.links.append({k: (v or "") for k, v in attrs})
+
+    def handle_endtag(self, tag):
+        if tag == "head":
+            self.in_head = False
+
+
+def check_head_links(page, p):
+    """Problems with the discovery links in the head of index.html. The page is
+    parsed, so a commented-out link fails and attribute order does not matter.
+    The parser gives attribute values unescaped, so they are compared with
+    p["url"] itself, which is what esc(p["url"]) in the page stands for."""
+    parser = _HeadLinks()
+    parser.feed(page)
+    parser.close()
+
+    def has(rel, href, type_=None):
+        return any(rel in x.get("rel", "").lower().split() and x.get("href") == href
+                   and (type_ is None or x.get("type", "").lower() == type_) for x in parser.links)
+
+    bad = []
+    if not has("alternate", p["url"] + MARKDOWN_PAGE, "text/markdown"):
+        bad.append(f'no active <link rel="alternate" type="text/markdown"> to {p["url"]}{MARKDOWN_PAGE} in the head')
+    if not has("describedby", p["url"] + "llms.txt"):
+        bad.append(f'no active <link rel="describedby"> to {p["url"]}llms.txt in the head')
+    if not has("canonical", p["url"]):
+        bad.append(f'no active <link rel="canonical"> to {p["url"]} in the head')
     return bad
 
 
 def check_robots(text, p):
-    """Problems in robots.txt (RFC 9309) and against the CRAWLERS table."""
+    """Problems in robots.txt (RFC 9309) and against the CRAWLERS table. Lines
+    are read as the RFC reads them: leading white space and the case of the
+    field name do not matter, and a "#" starts a comment."""
     bad = []
-    lines = text.split("\n")
-    agents = [x.split(":", 1)[1].strip() for x in lines if x.lower().startswith("user-agent:")]
+    records = []
+    for x in text.split("\n"):
+        x = x.split("#", 1)[0].strip()
+        if ":" in x:
+            key, value = x.split(":", 1)
+            records.append((key.strip().lower(), value.strip()))
+    agents = [v for k, v in records if k == "user-agent"]
     for a in agents:
         if a != "*" and not re.fullmatch(r"[A-Za-z_-]+", a):
             bad.append(f"{a!r} is not a valid product token")
@@ -424,9 +611,24 @@ def check_robots(text, p):
     for w in want:
         if w.lower() not in {a.lower() for a in agents}:
             bad.append(f"user-agent {w!r} is missing")
-    if any(x.strip().lower().startswith("disallow") for x in lines):
+    if any(k == "disallow" for k, _ in records):
         bad.append("nothing may be disallowed (found a disallow line)")
-    if f'Sitemap: {p["url"]}sitemap.xml' not in lines:
+    # Every group (its user-agent lines, then its rules) must carry `Allow: /`.
+    groups, names, rules = [], [], []
+    for k, v in records + [("user-agent", None)]:
+        if k == "user-agent":
+            if rules or v is None:
+                if names:
+                    groups.append((names, rules))
+                names, rules = [], []
+            if v is not None:
+                names.append(v)
+        elif k in ("allow", "disallow"):
+            rules.append((k, v))
+    for names, rules in groups:
+        if rules != [("allow", "/")]:
+            bad.append(f'the group of {", ".join(names)} must have exactly the rule "Allow: /"')
+    if ("sitemap", p["url"] + "sitemap.xml") not in records:
         bad.append("the Sitemap record is missing")
     return bad
 
@@ -487,11 +689,7 @@ def check_outputs(p, out):
                 bad.append("index.html: JSON-LD Person name differs from profile.json")
         except ValueError as e:
             bad.append(f"index.html: JSON-LD does not parse ({e})")
-    for need in (f'<link rel="alternate" type="text/markdown" title="Markdown version of this page" href="{p["url"]}{MARKDOWN_PAGE}">',
-                 f'<link rel="describedby" title="llms.txt" href="{p["url"]}llms.txt">',
-                 f'<link rel="canonical" href="{p["url"]}">'):
-        if need not in page:
-            bad.append(f"index.html: missing {need}")
+    bad += [f"index.html: {x}" for x in check_head_links(page, p)]
     if not out[MARKDOWN_PAGE].startswith(f'# {p["name"]}\n'):
         bad.append(f"{MARKDOWN_PAGE}: must start with the H1")
     bad += [f"llms.txt: {x}" for x in check_local_links(out["llms.txt"], p["url"], out)]
@@ -500,8 +698,9 @@ def check_outputs(p, out):
     for u in SITEMAP_PATHS:
         if u and u not in out:
             bad.append(f"sitemap.xml: lists {u}, which the build does not write")
-    # GitHub Pages runs Jekyll unless .nojekyll exists, and Jekyll would turn
-    # index.md into a second index.html instead of serving it as Markdown.
+    # GitHub Pages runs Jekyll unless .nojekyll exists, and Jekyll would also
+    # build index.md into a page whose address is index.html, the same address
+    # as the real page. Without Jekyll both files are published as they are.
     if not (ROOT / ".nojekyll").exists():
         bad.append(f".nojekyll is missing: GitHub Pages would not serve {MARKDOWN_PAGE} as Markdown")
     return bad

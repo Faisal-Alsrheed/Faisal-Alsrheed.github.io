@@ -110,6 +110,105 @@ case("sitemap: time without a zone", sm(good.replace(P["updated"], "2026-12-12T1
 case("sitemap: time with a zone", sm(good.replace(P["updated"], "2026-12-12T10:00:00+03:00"), P), None)
 case("sitemap: time in UTC", sm(good.replace(P["updated"], "2026-12-12T10:00Z"), P), None)
 
+# --- second review round (27 Dec 2026) ---------------------------------------
+import copy  # noqa: E402
+
+
+def prof(**changes):
+    q = copy.deepcopy(P)
+    q.update(changes)
+    return q
+
+
+def both(text):
+    return build.check_llms_txt(text) + build.check_llms_policy(text)
+
+
+# llms.txt links: CommonMark forms the format check must read
+case("spec: balanced parentheses in a URL", spec("# S\n\n## L\n\n- [AI](https://en.wikipedia.org/wiki/AI_(disambiguation))\n"), None)
+case("spec: balanced parentheses, then notes", spec("# S\n\n## L\n\n- [T](https://example.org/Talk_(2026)): notes (more)\n"), None)
+case("spec: [brackets] in a title", spec("# S\n\n## L\n\n- [Keynote [Slides]](https://example.com/talk)\n"), None)
+case("spec: escaped bracket in a title", spec("# S\n\n## L\n\n- [Keynote \\[Slides\\]](https://example.com/talk)\n"), None)
+case("spec: unbalanced parenthesis in a URL", spec("# S\n\n## L\n\n- [T](https://example.org/Talk_(2026)\n"), "not a")
+case("spec: empty notes after the colon", spec("# S\n\n## L\n\n- [T](https://example.org/t): \n"), "not a")
+case("spec: numbered item in a section", spec("# S\n\n## Broken\n\n1. item\n"), "numbered")
+case("spec: numbered link in a section", spec("# S\n\n## Broken\n\n1) [T](t.md)\n"), "numbered")
+case("spec: numbered list in the top section is fine", spec("# S\n\n1. first\n2. second\n"), None)
+case("spec: empty section at the end", spec("# S\n\n## L\n\n- [T](t.md)\n\n## Empty\n"), "no linked item")
+case("spec: empty section in the middle", spec("# S\n\n## Empty\n\n## L\n\n- [T](t.md)\n"), "no linked item")
+case("spec: section with only a paragraph", spec("# S\n\n## L\n\nJust words.\n"), "no linked item")
+# the site also wants every link in the form the reference parser (miniparse) reads the same way
+case("policy: raw parentheses in a URL", policy("# S\n\n> s\n\n## L\n\n- [T](https://example.org/Talk_(2026))\n"), "reference parser")
+case("policy: brackets in a title", policy("# S\n\n> s\n\n## L\n\n- [Keynote [Slides]](https://example.com/talk)\n"), "reference parser")
+case("policy: encoded parentheses are fine", policy("# S\n\n> s\n\n## L\n\n- [T](https://example.org/Talk_%282026%29): n\n"), None)
+
+# the renderer: any profile.json edit of these kinds must still build
+q = prof(); q["talks"].append({"name": "Keynote [Slides]", "url": "https://example.com/talk"})
+case("render: brackets in a talk name", both(build.render_llms_txt(q)), None)
+q = prof(); q["talks"].append({"name": "AI", "url": "https://en.wikipedia.org/wiki/Artificial_intelligence_(disambiguation)"})
+r = build.render_llms_txt(q)
+case("render: parentheses in a talk URL", both(r), None)
+case("render: parentheses are percent-encoded", [] if "Artificial_intelligence_%28disambiguation%29)" in r else ["raw"], None)
+r = build.render_llms_txt(prof(talks=[]))
+case("render: no talks, no Talks heading", [] if "## Talks" not in r else ["heading kept"], None)
+case("render: no talks still passes", both(r), None)
+r = build.render_llms_txt(prof(talks=[], open_source=[], links=[]))
+case("render: several empty groups still pass", both(r), None)
+q = prof(publications=[{"title": "Preprint", "url": "https://arxiv.org/abs/2601.00001", "venue": ""},
+                       {"title": "Paper", "url": "https://arxiv.org/abs/2601.00002", "venue": "Venue 2026"}])
+r = build.render_llms_txt(q)
+case("render: empty venue leaves no colon", both(r), None)
+case("render: empty venue line", [] if "- [Preprint](https://arxiv.org/abs/2601.00001)\n" in r else ["colon left"], None)
+case("render: venue kept", [] if "- [Paper](https://arxiv.org/abs/2601.00002): Venue 2026\n" in r else ["venue lost"], None)
+q = prof(); q["open_source"][0]["proof"] = "https://github.com/keras-team/keras/pulls?q=is%3Apr+is%3Amerged"
+r = build.render_llms_txt(q)
+case("render: a pull-request list is not called contributors", [] if "([proof](https://github.com/keras-team/keras/pulls?" in r else ["mislabelled"], None)
+case("render: a contributors graph keeps its label", [] if "([contributors](https://github.com/google-gemini/generative-ai-python/graphs/contributors))" in r else ["label lost"], None)
+case("render: today's llms.txt is unchanged", [] if build.render_llms_txt(P) == (ROOT / "llms.txt").read_text(encoding="utf-8") else ["changed"], None)
+
+# links into the site, second round
+out = {"index.md": "", "llms-full.txt": ""}
+case("links: double slash to an absolute path", links(f"- [x]({U}/etc/passwd)\n", U, out), "passwd")
+case("links: relative link to a missing file", links("- [x](missing.md)\n", U, out), "missing.md")
+case("links: relative link to a generated file", links("- [x](index.md): notes\n", U, out), None)
+case("links: relative link to a checked-in file", links("- [x](styles.css)\n", U, out), None)
+case("links: relative link with a fragment", links("- [x](index.md#experience)\n", U, out), None)
+case("links: relative '..'", links("- [x](../build.py)\n", U, out), "..")
+case("links: root-relative missing file", links("- [x](/nope.md)\n", U, out), "nope.md")
+case("links: root-relative existing file", links("- [x](/styles.css)\n", U, out), None)
+case("links: Base URL line is used", links("Base URL: https://other.example/docs/\n\n- [x](missing.md)\n", U, out), None)
+case("links: Base URL on this site", links(f"Base URL: {U}\n\n- [x](missing.md)\n", U, out), "missing.md")
+case("links: mailto is not checked", links("- [x](mailto:a@example.com)\n", U, out), None)
+case("links: a link in the notes is checked too", links(f"- [x](index.md): see [y]({U}gone.md)\n", U, out), "gone.md")
+case("links: a folder is not a file", links(f"- [x]({U}tests)\n", U, out), "tests")
+
+# robots.txt, second round
+good = build.render_robots(P)
+case("robots: indented invented crawler", robots(good + "  User-agent: EvilBot\nAllow: /\n", P), "EvilBot")
+case("robots: tab-indented, lower case", robots(good + "\tuser-agent: EvilBot\nAllow: /\n", P), "EvilBot")
+case("robots: no Allow lines at all", robots("\n".join(x for x in good.splitlines() if not x.startswith("Allow:")) + "\n", P), "Allow: /")
+case("robots: one group lost its Allow", robots(good.replace("User-agent: CCBot\nAllow: /\n", "User-agent: CCBot\n"), P), "CCBot")
+case("robots: Allow of a sub-path only", robots(good.replace("User-agent: CCBot\nAllow: /\n", "User-agent: CCBot\nAllow: /x\n"), P), "CCBot")
+case("robots: indented Allow is read", robots(good.replace("User-agent: CCBot\nAllow: /\n", "User-agent: CCBot\n  allow: /\n"), P), None)
+case("robots: a comment after the rule", robots(good.replace("User-agent: CCBot\nAllow: /\n", "User-agent: CCBot\nAllow: / # all\n"), P), None)
+
+# <link> elements in the head of index.html
+head = build.check_head_links
+page = build.render_html(P)
+alt = next(x.strip() for x in page.splitlines() if 'type="text/markdown"' in x)
+des = next(x.strip() for x in page.splitlines() if 'rel="describedby"' in x)
+can = next(x.strip() for x in page.splitlines() if 'rel="canonical"' in x)
+case("head: the generated page", head(page, P), None)
+case("head: attribute order does not matter", head(page.replace(des, '<link title="llms.txt" href="' + U + 'llms.txt" rel="describedby">'), P), None)
+case("head: describedby commented out", head(page.replace(des, "<!-- " + des + " -->"), P), "describedby")
+case("head: markdown alternate commented out", head(page.replace(alt, "<!-- " + alt + " -->"), P), "text/markdown")
+case("head: canonical commented out", head(page.replace(can, "<!-- " + can + " -->"), P), "canonical")
+case("head: wrong type on the alternate", head(page.replace(alt, alt.replace("text/markdown", "text/plain")), P), "text/markdown")
+case("head: wrong href", head(page.replace(des, des.replace("llms.txt\">", "other.txt\">")), P), "describedby")
+case("head: a link in the body does not count", head(page.replace(des, "").replace("<main>", "<main>" + des), P), "describedby")
+q = prof(url="https://example.com/?a=1&b=2/")
+case("head: a URL that needs escaping", head(build.render_html(q), q), None)
+
 if FAILS:
     print(f"{len(FAILS)} check fixture(s) failed:")
     for x in FAILS:
