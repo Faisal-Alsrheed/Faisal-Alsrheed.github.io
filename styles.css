@@ -273,3 +273,18 @@ h2 span { text-shadow: 0 0 12px rgba(167, 139, 250, 0.7); }
 /* phones: a larger touch area for links inside text (inline padding does not move the layout) */
 .org a { padding: 10px 0; }
 .list a { padding: 4px 0; }
+
+/* Match the CV's information hierarchy while retaining the existing visual theme. */
+.executive-heading { margin-top: 26px; }
+#executive-summary { scroll-margin-top: 108px; }
+.references a { text-decoration: underline; text-underline-offset: 3px; }
+#publications .list li { margin-bottom: 12px; }
+#open-source p { max-width: 70ch; }
+@media (max-width: 40em) {
+  #executive-summary { scroll-margin-top: 16px; }
+}
+/* Eight section links may wrap on tablets; do not obscure headings. */
+@media (max-width: 64em) {
+  nav.top { position: static; }
+  #executive-summary { scroll-margin-top: 16px; }
+}
