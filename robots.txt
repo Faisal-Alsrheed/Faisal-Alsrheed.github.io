@@ -1,50 +1,64 @@
 # robots.txt for https://faisal-alsrheed.github.io/
-# AI crawlers and assistants are explicitly welcome.
+# Search engines, AI crawlers and AI assistants are all welcome.
+# Summary for language models: https://faisal-alsrheed.github.io/llms.txt
 
 User-agent: *
 Allow: /
 
-# Major AI / LLM crawlers (explicitly allowed)
+# OpenAI: https://platform.openai.com/docs/bots
 User-agent: GPTBot
-Allow: /
-
 User-agent: OAI-SearchBot
-Allow: /
-
 User-agent: ChatGPT-User
 Allow: /
 
+# Anthropic: https://support.claude.com/en/articles/8896518
 User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
 Allow: /
 
-User-agent: Claude-Web
-Allow: /
-
-User-agent: anthropic-ai
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
+# Google: https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers
+User-agent: Googlebot
 User-agent: Google-Extended
 Allow: /
 
-User-agent: Googlebot
+# Microsoft Bing: https://www.bing.com/webmasters/help/which-crawlers-does-bing-use-8c184ec0
+User-agent: bingbot
 Allow: /
 
+# Apple: https://support.apple.com/en-us/119829
 User-agent: Applebot
-Allow: /
-
 User-agent: Applebot-Extended
 Allow: /
 
-User-agent: Bingbot
+# Perplexity: https://docs.perplexity.ai/guides/bots
+User-agent: PerplexityBot
+User-agent: Perplexity-User
 Allow: /
 
+# Meta: https://developers.facebook.com/docs/sharing/webmasters/web-crawlers
+User-agent: meta-externalagent
+User-agent: meta-webindexer
+User-agent: meta-externalfetcher
+Allow: /
+
+# Amazon: https://developer.amazon.com/amazonbot
+User-agent: Amazonbot
+User-agent: Amzn-User
+Allow: /
+
+# Mistral: https://docs.mistral.ai/robots
+User-agent: MistralAI-User
+User-agent: MistralAI-Index
+User-agent: MistralAI-Training
+Allow: /
+
+# DuckDuckGo: https://duckduckgo.com/duckduckgo-help-pages/results/duckassistbot
+User-agent: DuckAssistBot
+Allow: /
+
+# Common Crawl: https://commoncrawl.org/ccbot
 User-agent: CCBot
-Allow: /
-
-User-agent: Meta-ExternalAgent
 Allow: /
 
 Sitemap: https://faisal-alsrheed.github.io/sitemap.xml

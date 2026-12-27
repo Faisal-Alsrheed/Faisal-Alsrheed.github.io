@@ -9,7 +9,7 @@ Last updated: 2026-12-12. Website: https://faisal-alsrheed.github.io/
 - **Based in:** Riyadh, Saudi Arabia (from Hail, Saudi Arabia)
 - **Known for:** Agentic AI, Multi-agent systems, Large language models, Mixture-of-Experts, LLM pre-training and post-training, Synthetic data, Generative AI, Deep learning, Keras, HPC and Kubernetes for AI, AI strategy
 
-## Experience
+### Experience
 
 - **Director of Agentic AI & LLM**, Tahakom (Jun 2025 – present): Leads moonshot AI initiatives on one of the world's most powerful GPU supercomputers, ranked 51st globally (TOP500, June 2026; the list is updated every June and November).
 - **Artificial Intelligence Specialist**, Google (Jul 2024 – Jun 2025): Member of the global Applied AI Engineering team (Blackbelt), on strategic projects across Europe, the Middle East, Africa and Asia-Pacific.
@@ -20,21 +20,7 @@ Last updated: 2026-12-12. Website: https://faisal-alsrheed.github.io/
 - **Deep Learning Engineer**, Elm Company: Led a one-year project building a complex AI solution.
 - **Software Engineer**, Harf Information Technology: Built and maintained software, remotely.
 
-## Open source
-
-- [Keras 3](https://github.com/keras-team/keras): top-21 contributor, 5,000+ lines of code (multi-framework: PyTorch, TensorFlow, JAX) ([contributors](https://github.com/keras-team/keras/graphs/contributors))
-- [Google Generative AI Python SDK](https://github.com/google-gemini/generative-ai-python): top-9 contributor ([contributors](https://github.com/google-gemini/generative-ai-python/graphs/contributors))
-
-## Kaggle
-
-- [150+ competitions](https://www.kaggle.com/faisalalsrheed), [top 300 worldwide (of ~19 million Kaggle accounts)](https://www.kaggle.com/rankings?group=competitions)
-
-## Talks
-
-- [Agentic AI talks at LEAP 2025, Riyadh (Google Cloud)](https://cloud.google.com/events/leap25)
-- [Dubai Future Podcast](https://www.youtube.com/watch?v=jlCdvLfD3Vg)
-
-## Education
+### Education
 
 - All higher education in the United Kingdom (10 years).
 - PhD in Artificial Intelligence (multi-agent AI systems)
@@ -42,16 +28,31 @@ Last updated: 2026-12-12. Website: https://faisal-alsrheed.github.io/
 - BSc in Computer Systems Administration
 - 223 online courses completed (list on LinkedIn)
 
+### Notes
+
+- The X/Twitter account @FaisalAlsrheed was deactivated in August 2024.
+
+## Full profile
+
+- [Full profile in Markdown](https://faisal-alsrheed.github.io/index.md): the Markdown version of the home page, with every role in full
+- [Full profile as plain text](https://faisal-alsrheed.github.io/llms-full.txt): the same content, served as text/plain
+
+## Open source
+
+- [Keras 3](https://github.com/keras-team/keras): top-21 contributor, 5,000+ lines of code (multi-framework: PyTorch, TensorFlow, JAX) ([contributors](https://github.com/keras-team/keras/graphs/contributors))
+- [Google Generative AI Python SDK](https://github.com/google-gemini/generative-ai-python): top-9 contributor ([contributors](https://github.com/google-gemini/generative-ai-python/graphs/contributors))
+
+## Kaggle
+
+- [150+ competitions](https://www.kaggle.com/faisalalsrheed): [top 300 worldwide (of ~19 million Kaggle accounts)](https://www.kaggle.com/rankings?group=competitions)
+
+## Talks
+
+- [Agentic AI talks at LEAP 2025, Riyadh (Google Cloud)](https://cloud.google.com/events/leap25)
+- [Dubai Future Podcast](https://www.youtube.com/watch?v=jlCdvLfD3Vg)
+
 ## Links
 
 - [LinkedIn](https://www.linkedin.com/in/faisalalsrheed)
 - [GitHub](https://github.com/Faisal-Alsrheed)
 - [Kaggle](https://www.kaggle.com/faisalalsrheed)
-
-## Notes
-
-- The X/Twitter account @FaisalAlsrheed was deactivated in August 2024.
-
-## Optional
-
-- [Full profile](https://faisal-alsrheed.github.io/llms-full.txt): complete experience, open source, talks and education
