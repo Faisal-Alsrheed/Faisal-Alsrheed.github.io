@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-29",
   "name": "Faisal Alsrheed",
   "name_ar": "فيصل سالم السرهيد",
   "url": "https://faisal-alsrheed.github.io/",
@@ -35,8 +35,8 @@
       "points": [
         "Act as Director of the LLM & Agentic AI Department, directly leading 22 AI engineers, and serve as Senior AI Engineering Expert across the broader AI organization.",
         "Lead a cross-functional AI strike team for high-priority, technically complex projects under tight timelines.",
-        "Pre-trained a mixture-of-experts LLM from scratch over several months on a GPU-accelerated supercomputer ranked #51 globally in the June 2026 TOP500 list; lead its post-training and evaluation.",
-        "Developed a multi-teacher synthetic data factory with closed-loop, weakness-targeted generation.",
+        "Lead large-scale LLM training, post-training and evaluation on a GPU-accelerated supercomputer ranked #51 globally in the June 2026 TOP500 list.",
+        "Developed large-scale synthetic data generation pipelines.",
         "Designed a multi-agent AI software factory of many AI coding-agent CLIs, using Git-based coordination.",
         "Fine-tuned a large open-source vision-language model for domain-specific image understanding and developed synthetic-image generation workflows.",
         "Developed an agentic camera concept using vision-language AI for anomaly detection and collaboration between cameras in a multi-agent system.",
@@ -242,7 +242,7 @@
   ],
   "first_name": "Faisal",
   "last_name": "Alsrheed",
-  "updated_datetime": "2026-12-23T11:05:39+03:00",
+  "updated_datetime": "2026-12-29T16:27:00+03:00",
   "publications": [
     {
       "title": "Intelligent Agents for Automated Cloud Computing Negotiation",
@@ -268,7 +268,7 @@
   "open_source_summary": "Open-source contributor to multiple AI projects across Google, NVIDIA and Keras, with 50 merged pull requests as of December 2026.",
   "technical_stack": [
     "Kubernetes and Slurm",
-    "NVIDIA NeMo (RL, Data Designer, Curator, Evaluator) and Megatron-Core",
+    "Open-source frameworks for large-scale LLM training and evaluation",
     "Distributed PyTorch (DDP/NCCL), vLLM, mixture-of-experts (MoE)",
     "LLM pre-training, post-training and reinforcement learning"
   ]

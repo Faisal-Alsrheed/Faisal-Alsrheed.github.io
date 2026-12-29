@@ -4,7 +4,7 @@
 
 > Distinguished Applied AI Engineering Expert with 15 years of experience across software and applied AI engineering, developing AI projects at scale. Currently working with a GPU-accelerated supercomputer, with experience spanning startups to global technology companies such as Google. UK-educated in England (BSc, MSc and PhD), specializing in Artificial Intelligence and multi-agent systems (agentic AI) at doctoral level. Has led teams of up to 22 AI engineers. Open-source contributor to AI projects across Google, NVIDIA and Keras; participated in 151 Kaggle AI competitions, historically ranking among the global top 300, and completed 223 online courses.
 
-Last updated: 2026-12-23. Website: https://faisal-alsrheed.github.io/
+Last updated: 2026-12-29. Website: https://faisal-alsrheed.github.io/
 
 ## About
 
@@ -20,8 +20,8 @@ Last updated: 2026-12-23. Website: https://faisal-alsrheed.github.io/
 
 - Act as Director of the LLM & Agentic AI Department, directly leading 22 AI engineers, and serve as Senior AI Engineering Expert across the broader AI organization.
 - Lead a cross-functional AI strike team for high-priority, technically complex projects under tight timelines.
-- Pre-trained a mixture-of-experts LLM from scratch over several months on a GPU-accelerated supercomputer ranked #51 globally in the June 2026 TOP500 list; lead its post-training and evaluation.
-- Developed a multi-teacher synthetic data factory with closed-loop, weakness-targeted generation.
+- Lead large-scale LLM training, post-training and evaluation on a GPU-accelerated supercomputer ranked #51 globally in the June 2026 TOP500 list.
+- Developed large-scale synthetic data generation pipelines.
 - Designed a multi-agent AI software factory of many AI coding-agent CLIs, using Git-based coordination.
 - Fine-tuned a large open-source vision-language model for domain-specific image understanding and developed synthetic-image generation workflows.
 - Developed an agentic camera concept using vision-language AI for anomaly detection and collaboration between cameras in a multi-agent system.
@@ -96,7 +96,7 @@ Open-source contributor to multiple AI projects across Google, NVIDIA and Keras,
 ## Technical Stack
 
 - Kubernetes and Slurm
-- NVIDIA NeMo (RL, Data Designer, Curator, Evaluator) and Megatron-Core
+- Open-source frameworks for large-scale LLM training and evaluation
 - Distributed PyTorch (DDP/NCCL), vLLM, mixture-of-experts (MoE)
 - LLM pre-training, post-training and reinforcement learning
 
